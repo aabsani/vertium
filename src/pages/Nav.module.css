@@ -67,8 +67,7 @@
 }
 
 .chevron {
-  width: 14px;
-  height: 14px;
+  font-size: 0.75rem;
   transition: transform 0.2s ease;
 }
 
