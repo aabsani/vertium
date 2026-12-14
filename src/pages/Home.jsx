@@ -44,7 +44,7 @@ function Home() {
 
           <div className={styles.heroImageWrapper}>
             <img
-              src="/images/health/opsroom.jpg"
+              src="/images/health/doctor.jpg"
               alt="Operations Room"
               className={styles.heroImage}
             />
@@ -74,7 +74,7 @@ function Home() {
 
           <div className={styles.introImageWrapper}>
             <img
-              src="/images/health/doctor.jpg"
+              src="/images/health/opsroom.jpg"
               alt="Doctor"
               className={styles.introImage}
             />
