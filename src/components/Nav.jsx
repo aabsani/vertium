@@ -26,9 +26,9 @@ const NAV_ITEMS = [
     label: 'Services',
     children: [
       { label: 'International Health', to: '/services/international-health' },
-      { label: 'Tech Solutions', to: '/services/tech-solutions' },
-      { label: 'Aviation', to: '/services/aviation' },
+      { label: 'Aviation Services', to: '/services/aviation' },
       { label: 'Travel Coordination', to: '/services/travel-coordination' },
+      { label: 'Tech Solutions', to: '/services/tech-solutions' },
     ],
   },
   { label: 'Contact', to: '/contact' },
@@ -101,7 +101,7 @@ function Nav() {
             onClick={closeMenu}
           >
             <img
-              src="/images/vertium-logo-mark.png"
+              src="/images/vertium-logo1.jpeg"
               alt="Vertium"
               className={styles.logo}
             />
