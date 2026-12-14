@@ -101,7 +101,7 @@ function Nav() {
             onClick={closeMenu}
           >
             <img
-              src="/images/vertium-logo1.jpeg"
+              src="/images/vertium-logo1.png"
               alt="Vertium"
               className={styles.logo}
             />
