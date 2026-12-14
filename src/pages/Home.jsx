@@ -99,10 +99,10 @@ function Home() {
           <div className={styles.aviationCard}>
             <div className={styles.aviationEyebrow}>
               <FontAwesomeIcon icon={faPlane} aria-hidden="true" />
-              <span>Introducing Vertium · Aviation</span>
+              <span>Introducing Vertium · Aviation Services</span>
             </div>
             <h2 id="aviation-heading" className={styles.aviationTitle}>
-              Vertium Aviation
+              Aviation Services
             </h2>
             <p className={styles.aviationText}>
               From private jet charters to rapid-response air ambulances,
@@ -118,7 +118,7 @@ function Home() {
               ))}
             </ul>
             <Link to="/services/aviation" className={styles.heroButton}>
-              Explore Aviation
+              Explore Aviation Services
             </Link>
           </div>
         </div>
@@ -135,7 +135,7 @@ function Home() {
               <span>Introducing Vertium · Travels</span>
             </div>
             <h2 id="travels-heading" className={styles.introTitle}>
-              Vertium Travels
+              Travel Coordination
             </h2>
             <p className={styles.travelsTagline}>
               Effortless Global Travel—From First Stamp to Final Destination.
@@ -185,7 +185,7 @@ function Home() {
               <span>Introducing Vertium · Tech</span>
             </div>
             <h2 id="tech-heading" className={styles.introTitle}>
-              Vertium Tech
+              Tech Solutions
             </h2>
             <p className={styles.travelsTagline}>
               Built for High-Stakes Environments.
