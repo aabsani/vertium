@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
   faBars,
@@ -16,21 +17,21 @@ const NAV_ITEMS = [
   {
     label: 'About Us',
     children: [
-      { label: 'Who We Are', href: '#who-we-are' },
-      { label: 'Our Approach', href: '#our-approach' },
+      { label: 'Who We Are', to: '/about' },
+      { label: 'Our Approach', to: '/approach' },
     ],
   },
-  { label: 'Gallery', href: '#gallery' },
+  { label: 'Gallery', to: '/gallery' },
   {
     label: 'Services',
     children: [
-      { label: 'International Health', href: '#international-health' },
-      { label: 'Tech Solutions', href: '#tech-solutions' },
-      { label: 'Aviation', href: '#aviation' },
-      { label: 'Travel Coordination', href: '#travel-coordination' },
+      { label: 'International Health', to: '/services/international-health' },
+      { label: 'Tech Solutions', to: '/services/tech-solutions' },
+      { label: 'Aviation', to: '/services/aviation' },
+      { label: 'Travel Coordination', to: '/services/travel-coordination' },
     ],
   },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Contact', to: '/contact' },
 ];
 
 const SOCIAL_LINKS = [
@@ -50,6 +51,8 @@ function ChevronIcon() {
 }
 
 function Nav() {
+  const { pathname } = useLocation();
+
   // Controls whether the mobile hamburger menu drawer is open
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -67,6 +70,11 @@ function Nav() {
   const toggleDropdown = (label) => {
     setOpenDropdown((prev) => (prev === label ? null : label));
   };
+
+  // Close open mobile drawers/submenus whenever the route path changes (e.g. browser back/forward)
+  useEffect(() => {
+    closeMenu();
+  }, [pathname]);
 
   // Dismiss the mobile menu when the user presses Escape, and clean up the listener on close/unmount
   useEffect(() => {
@@ -86,8 +94,8 @@ function Nav() {
     <header className={styles.header}>
       <nav className={styles.nav} aria-label="Main navigation">
         <div className={styles.navLeft}>
-          <a
-            href="#home"
+          <Link
+            to="/"
             className={styles.logoLink}
             aria-label="Vertium Home"
             onClick={closeMenu}
@@ -97,7 +105,7 @@ function Nav() {
               alt="Vertium"
               className={styles.logo}
             />
-          </a>
+          </Link>
 
           <ul
             id="primary-navigation"
@@ -120,7 +128,7 @@ function Nav() {
 
               return (
                 <li key={item.label} className={itemClassName}>
-                  {/* render dropdownfor About us and services which have submenu */}
+                  {/* Render dropdown triggers for items with submenus, otherwise a direct route link */}
                   {item.children ? (
                     <>
                       <button
@@ -137,26 +145,34 @@ function Nav() {
                         <ul className={styles.dropdownCard}>
                           {item.children.map((subItem) => (
                             <li key={subItem.label}>
-                              <a
-                                href={subItem.href}
-                                className={styles.dropdownLink}
+                              <NavLink
+                                to={subItem.to}
+                                className={({ isActive }) =>
+                                  isActive
+                                    ? `${styles.dropdownLink} ${styles.activeDropdownLink}`
+                                    : styles.dropdownLink
+                                }
                                 onClick={closeMenu}
                               >
                                 {subItem.label}
-                              </a>
+                              </NavLink>
                             </li>
                           ))}
                         </ul>
                       </div>
                     </>
                   ) : (
-                    <a
-                      href={item.href}
-                      className={styles.navLink}
+                    <NavLink
+                      to={item.to}
+                      className={({ isActive }) =>
+                        isActive
+                          ? `${styles.navLink} ${styles.activeLink}`
+                          : styles.navLink
+                      }
                       onClick={closeMenu}
                     >
                       {item.label}
-                    </a>
+                    </NavLink>
                   )}
                 </li>
               );
@@ -165,9 +181,9 @@ function Nav() {
         </div>
 
         <div className={styles.navRight}>
-          <button type="button" className={styles.ctaButton}>
+          <Link to="/contact" className={styles.ctaButton} onClick={closeMenu}>
             Request a Call
-          </button>
+          </Link>
 
           <span className={styles.divider} aria-hidden="true" />
 

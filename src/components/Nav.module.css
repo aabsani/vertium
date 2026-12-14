@@ -83,6 +83,7 @@
 
 .navLink:hover,
 .navLink:focus-visible,
+.activeLink,
 .dropdownTrigger:hover,
 .dropdownTrigger:focus-visible {
   color: var(--color-white);
@@ -91,6 +92,7 @@
 
 .navLink:hover::after,
 .navLink:focus-visible::after,
+.activeLink::after,
 .dropdown:hover .dropdownTrigger::after,
 .dropdown:focus-within .dropdownTrigger::after {
   transform: scaleX(1);
@@ -155,7 +157,8 @@
 }
 
 .dropdownLink:hover,
-.dropdownLink:focus-visible {
+.dropdownLink:focus-visible,
+.activeDropdownLink {
   background-color: #f0fdf4;
   color: var(--color-primary);
   outline: none;
@@ -182,6 +185,7 @@
   text-transform: uppercase;
   letter-spacing: 0.06em;
   font-family: inherit;
+  text-decoration: none;
   cursor: pointer;
   background-color: var(--color-accent);
   color: var(--color-secondary);
@@ -418,7 +422,8 @@
   }
 
   .dropdownLink:hover,
-  .dropdownLink:focus-visible {
+  .dropdownLink:focus-visible,
+  .activeDropdownLink {
     background-color: rgba(255, 255, 255, 0.1);
     color: var(--color-accent);
   }
