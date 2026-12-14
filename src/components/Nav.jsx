@@ -50,18 +50,25 @@ function ChevronIcon() {
 }
 
 function Nav() {
+  // Controls whether the mobile hamburger menu drawer is open
   const [menuOpen, setMenuOpen] = useState(false);
+
+  // Stores the label of the active mobile submenu ('About Us', 'Services', or null)
+  // so only one submenu can expand at a time
   const [openDropdown, setOpenDropdown] = useState(null);
 
+  // Closes both the mobile hamburger drawer and any expanded submenu
   const closeMenu = () => {
     setMenuOpen(false);
     setOpenDropdown(null);
   };
 
+  // Opens the tapped submenu, or collapses it if it is already open
   const toggleDropdown = (label) => {
     setOpenDropdown((prev) => (prev === label ? null : label));
   };
 
+  // Dismiss the mobile menu when the user presses Escape, and clean up the listener on close/unmount
   useEffect(() => {
     if (!menuOpen) return undefined;
 
@@ -100,14 +107,20 @@ function Nav() {
           >
             {NAV_ITEMS.map((item) => {
               const isDropdownOpen = openDropdown === item.label;
-              const itemClassName = item.children
-                ? `${styles.navItem} ${styles.dropdown} ${
-                    isDropdownOpen ? styles.dropdownOpen : ''
-                  }`
-                : styles.navItem;
+
+              // styles.dropdown enables desktop hover/focus menus;
+              // styles.dropdownOpen expands this submenu on mobile tap
+              const itemClassName = [
+                styles.navItem,
+                item.children && styles.dropdown,
+                isDropdownOpen && styles.dropdownOpen,
+              ]
+                .filter(Boolean)
+                .join(' ');
 
               return (
                 <li key={item.label} className={itemClassName}>
+                  {/* render dropdownfor About us and services which have submenu */}
                   {item.children ? (
                     <>
                       <button
