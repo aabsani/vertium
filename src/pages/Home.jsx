@@ -99,7 +99,7 @@ function Home() {
           <div className={styles.aviationCard}>
             <div className={styles.aviationEyebrow}>
               <FontAwesomeIcon icon={faPlane} aria-hidden="true" />
-              <span>Introducing Vertium · Aviation Services</span>
+              <span>Introducing Vertium · Aviation</span>
             </div>
             <h2 id="aviation-heading" className={styles.aviationTitle}>
               Aviation Services
