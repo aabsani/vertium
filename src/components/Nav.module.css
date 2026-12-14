@@ -19,7 +19,7 @@
 .navLeft {
   display: flex;
   align-items: center;
-  gap: clamp(2rem, 4vw, 3.5rem);
+  gap: clamp(2rem, 8vw, 3.5rem);
 }
 
 .logoLink {
@@ -40,7 +40,7 @@
   list-style: none;
   display: flex;
   align-items: center;
-  gap: 2.65rem;
+  gap: 4rem;
 }
 
 .navItem {
