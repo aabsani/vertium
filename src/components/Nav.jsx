@@ -8,8 +8,9 @@ import {
 } from '@fortawesome/free-solid-svg-icons';
 import {
   faFacebookF,
+  faInstagram,
   faLinkedinIn,
-  faXTwitter,
+  faTiktok,
 } from '@fortawesome/free-brands-svg-icons';
 import styles from './Nav.module.css';
 
@@ -37,7 +38,8 @@ const NAV_ITEMS = [
 const SOCIAL_LINKS = [
   { label: 'Facebook', href: 'https://facebook.com', icon: faFacebookF },
   { label: 'LinkedIn', href: 'https://linkedin.com', icon: faLinkedinIn },
-  { label: 'X', href: 'https://x.com', icon: faXTwitter },
+  { label: 'TikTok', href: 'https://tiktok.com', icon: faTiktok },
+  { label: 'Instagram', href: 'https://instagram.com', icon: faInstagram },
 ];
 
 function ChevronIcon() {
