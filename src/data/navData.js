@@ -10,6 +10,7 @@ import { SERVICES_DATA } from './servicesData.js';
 export const NAV_ITEMS = [
   {
     label: 'About Us',
+    to: '/about',
     children: [
       { label: 'Who We Are', to: '/about' },
       { label: 'Our Approach', to: '/approach' },

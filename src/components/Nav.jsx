@@ -126,16 +126,41 @@ function Nav() {
                   {/* Render dropdown triggers for items with submenus, otherwise a direct route link */}
                   {item.children ? (
                     <>
-                      <button
-                        type="button"
-                        className={styles.dropdownTrigger}
-                        aria-haspopup="true"
-                        aria-expanded={isDropdownOpen}
-                        onClick={() => toggleDropdown(item.label)}
-                      >
-                        {item.label}
-                        <ChevronIcon />
-                      </button>
+                      {item.to ? (
+                        <NavLink
+                          to={item.to}
+                          className={({ isActive }) =>
+                            isActive
+                              ? `${styles.dropdownTrigger} ${styles.activeLink}`
+                              : styles.dropdownTrigger
+                          }
+                          aria-haspopup="true"
+                          aria-expanded={isDropdownOpen}
+                          onClick={(event) => {
+                            // On mobile touchscreens, expand the accordion instead of navigating away immediately
+                            if (!isDesktopHover()) {
+                              event.preventDefault();
+                              toggleDropdown(item.label);
+                              return;
+                            }
+                            closeMenu();
+                          }}
+                        >
+                          {item.label}
+                          <ChevronIcon />
+                        </NavLink>
+                      ) : (
+                        <button
+                          type="button"
+                          className={styles.dropdownTrigger}
+                          aria-haspopup="true"
+                          aria-expanded={isDropdownOpen}
+                          onClick={() => toggleDropdown(item.label)}
+                        >
+                          {item.label}
+                          <ChevronIcon />
+                        </button>
+                      )}
                       <div className={styles.dropdownMenu}>
                         <ul className={styles.dropdownCard}>
                           {item.children.map((subItem) => (
