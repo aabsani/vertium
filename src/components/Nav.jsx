@@ -12,6 +12,7 @@ import {
   faLinkedinIn,
   faTiktok,
 } from '@fortawesome/free-brands-svg-icons';
+import { SERVICES_DATA } from '../data/servicesData.js';
 import styles from './Nav.module.css';
 
 const NAV_ITEMS = [
@@ -25,12 +26,10 @@ const NAV_ITEMS = [
   { label: 'Gallery', to: '/gallery' },
   {
     label: 'Services',
-    children: [
-      { label: 'International Health', to: '/services/international-health' },
-      { label: 'Aviation Services', to: '/services/aviation' },
-      { label: 'Travel Coordination', to: '/services/travel-coordination' },
-      { label: 'Tech Solutions', to: '/services/tech-solutions' },
-    ],
+    children: SERVICES_DATA.map(({ title, slug }) => ({
+      label: title,
+      to: `/services/${slug}`,
+    })),
   },
   { label: 'Contact', to: '/contact' },
 ];

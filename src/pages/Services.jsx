@@ -1,22 +1,20 @@
 import { useParams } from 'react-router-dom';
-
-// Maps URL route slugs to human-readable service headings
-const SERVICE_TITLES = {
-  'international-health': 'International Health',
-  'tech-solutions': 'Tech Solutions',
-  aviation: 'Aviation',
-  'travel-coordination': 'Travel Coordination',
-};
+import { SERVICES_DATA } from '../data/servicesData.js';
 
 function Services() {
   const { serviceSlug } = useParams();
-  const title = SERVICE_TITLES[serviceSlug] || 'Our Services';
+  const activeService = SERVICES_DATA.find(
+    (service) => service.slug === serviceSlug
+  );
 
   return (
     <main>
       <section>
-        <h1>{title}</h1>
-        <p>End-to-end coordination tailored to your needs.</p>
+        <h1>{activeService?.title || 'Our Services'}</h1>
+        <p>
+          {activeService?.body ||
+            'End-to-end coordination tailored to your needs.'}
+        </p>
       </section>
     </main>
   );
