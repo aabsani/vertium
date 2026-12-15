@@ -1,0 +1,386 @@
+.vertium-orbit-stage {
+  --vertium-bg: #002917;
+  --vertium-bg-deep: #00140b;
+  --vertium-bg-mid: #033d24;
+  --vertium-accent: #34d399;
+  --vertium-accent-soft: #a7f3d0;
+  --vertium-white: #ffffff;
+  --orbit-size: clamp(300px, 78vw, 520px);
+  --orbit-radius: calc(var(--orbit-size) * 0.39);
+  --orbit-duration: 34s;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  width: 100%;
+  padding: 2rem 1rem;
+  background: radial-gradient(
+    circle at 50% 48%,
+    var(--vertium-bg-mid) 0%,
+    var(--vertium-bg) 48%,
+    var(--vertium-bg-deep) 100%
+  );
+  color: var(--vertium-white);
+  box-sizing: border-box;
+}
+
+.vertium-orbit-stage--transparent {
+  background: transparent;
+  padding: 1rem 0;
+}
+
+.vertium-orbit-scene {
+  position: relative;
+  width: var(--orbit-size);
+  height: var(--orbit-size);
+  display: grid;
+  place-items: center;
+  user-select: none;
+}
+
+.vertium-orbit-ambient {
+  position: absolute;
+  inset: 14%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(52, 211, 153, 0.22) 0%,
+    rgba(0, 41, 23, 0.14) 55%,
+    transparent 74%
+  );
+  filter: blur(24px);
+  pointer-events: none;
+}
+
+.vertium-orbit-rings {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.vertium-orbit-ring-dashed {
+  transform-origin: 260px 260px;
+  animation: vertiumTelemetrySpin 60s linear infinite reverse;
+}
+
+/* Central Hub */
+.vertium-orbit-hub {
+  position: relative;
+  z-index: 3;
+  width: clamp(114px, 28%, 152px);
+  height: clamp(114px, 28%, 152px);
+  display: grid;
+  place-items: center;
+}
+
+.vertium-orbit-hub-aura {
+  position: absolute;
+  inset: -14%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(52, 211, 153, 0.38) 0%,
+    rgba(167, 243, 208, 0.08) 55%,
+    transparent 72%
+  );
+  animation: vertiumHubPulse 4.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.vertium-orbit-hub-core {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(
+    circle at 32% 28%,
+    rgba(3, 61, 36, 0.92) 0%,
+    rgba(0, 41, 23, 0.95) 68%,
+    rgba(0, 20, 11, 0.98) 100%
+  );
+  border: 1.5px solid rgba(167, 243, 208, 0.42);
+  box-shadow:
+    0 0 34px rgba(52, 211, 153, 0.24),
+    inset 0 1px 14px rgba(167, 243, 208, 0.16);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.vertium-orbit-logo {
+  width: 52%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.35));
+  pointer-events: none;
+}
+
+/* Orbiting Track & Counter-Rotation */
+.vertium-orbit-track {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  animation: vertiumOrbitSpin var(--orbit-duration) linear infinite;
+  will-change: transform;
+}
+
+.vertium-orbit-arm {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  transform: rotate(var(--start-angle)) translateX(var(--orbit-radius));
+}
+
+.vertium-orbit-counter {
+  position: relative;
+  width: 0;
+  height: 0;
+  animation: vertiumCounterSpin var(--orbit-duration) linear infinite;
+  will-change: transform;
+}
+
+.vertium-orbit-scene.is-paused .vertium-orbit-track,
+.vertium-orbit-scene.is-paused .vertium-orbit-counter,
+.vertium-orbit-scene.is-paused .vertium-orbit-ring-dashed {
+  animation-play-state: paused;
+}
+
+/* Interactive Service Nodes */
+.vertium-orbit-node {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  width: clamp(54px, 13.5%, 72px);
+  height: clamp(54px, 13.5%, 72px);
+  border-radius: 50%;
+  border: 1px solid rgba(167, 243, 208, 0.28);
+  background: linear-gradient(
+    145deg,
+    rgba(3, 61, 36, 0.86) 0%,
+    rgba(0, 26, 15, 0.94) 100%
+  );
+  color: var(--vertium-white);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  padding: 0;
+  outline: none;
+  box-shadow:
+    0 10px 26px rgba(0, 12, 7, 0.55),
+    0 0 18px rgba(52, 211, 153, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s ease,
+    box-shadow 0.28s ease,
+    background 0.28s ease;
+}
+
+.vertium-orbit-node:hover,
+.vertium-orbit-node:focus-visible,
+.vertium-orbit-node.is-active {
+  transform: translate(-50%, -50%) scale(1.12);
+  border-color: rgba(167, 243, 208, 0.82);
+  background: linear-gradient(
+    145deg,
+    rgba(6, 86, 51, 0.95) 0%,
+    rgba(0, 41, 23, 0.98) 100%
+  );
+  box-shadow:
+    0 12px 30px rgba(0, 12, 7, 0.65),
+    0 0 26px rgba(52, 211, 153, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+
+.vertium-orbit-node:focus-visible {
+  outline: 2px solid var(--vertium-accent-soft);
+  outline-offset: 3px;
+}
+
+.vertium-orbit-icon {
+  width: 42%;
+  height: 42%;
+  font-size: clamp(1.15rem, 3vw, 1.55rem);
+  color: var(--vertium-white);
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.vertium-orbit-node:hover .vertium-orbit-icon,
+.vertium-orbit-node:focus-visible .vertium-orbit-icon,
+.vertium-orbit-node.is-active .vertium-orbit-icon {
+  color: var(--vertium-accent-soft);
+}
+
+/* Hover / Focus Tooltip */
+.vertium-orbit-tooltip {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: 50%;
+  transform: translateX(-50%) translateY(6px);
+  min-width: 190px;
+  max-width: 240px;
+  padding: 0.55rem 0.85rem;
+  border-radius: 12px;
+  border: 1px solid rgba(167, 243, 208, 0.28);
+  background: rgba(0, 22, 13, 0.94);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.48);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+  z-index: 10;
+}
+
+.vertium-orbit-tooltip strong {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--vertium-white);
+}
+
+.vertium-orbit-tooltip span {
+  font-size: 0.7rem;
+  line-height: 1.3;
+  color: rgba(167, 243, 208, 0.84);
+}
+
+.vertium-orbit-node:hover .vertium-orbit-tooltip,
+.vertium-orbit-node:focus-visible .vertium-orbit-tooltip {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Bottom Status Readout Pill */
+.vertium-orbit-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  max-width: min(92vw, 560px);
+  padding: 0.65rem 1.15rem;
+  border-radius: 999px;
+  border: 1px solid rgba(167, 243, 208, 0.24);
+  background: rgba(0, 26, 15, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 8px 24px rgba(0, 12, 7, 0.35);
+  font-size: 0.88rem;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.vertium-orbit-status-dot {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--vertium-accent);
+  box-shadow: 0 0 10px var(--vertium-accent);
+}
+
+.vertium-orbit-status-text {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.vertium-orbit-status-text strong {
+  color: var(--vertium-white);
+  font-weight: 600;
+}
+
+.vertium-orbit-status-sep {
+  color: rgba(167, 243, 208, 0.55);
+}
+
+/* Keyframes */
+@keyframes vertiumOrbitSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes vertiumCounterSpin {
+  from {
+    transform: rotate(calc(var(--start-angle) * -1));
+  }
+  to {
+    transform: rotate(calc(var(--start-angle) * -1 - 360deg));
+  }
+}
+
+@keyframes vertiumTelemetrySpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes vertiumHubPulse {
+  0%,
+  100% {
+    transform: scale(0.96);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+/* Responsive & Reduced Motion */
+@media (max-width: 480px) {
+  .vertium-orbit-stage {
+    --orbit-size: clamp(275px, 86vw, 340px);
+    padding: 1.5rem 0.75rem;
+  }
+
+  .vertium-orbit-tooltip {
+    display: none;
+  }
+
+  .vertium-orbit-status {
+    font-size: 0.8rem;
+    padding: 0.55rem 0.95rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vertium-orbit-track,
+  .vertium-orbit-ring-dashed,
+  .vertium-orbit-hub-aura {
+    animation: none;
+  }
+
+  .vertium-orbit-counter {
+    animation: none;
+    transform: rotate(calc(var(--start-angle) * -1));
+  }
+}
