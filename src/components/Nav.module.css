@@ -93,8 +93,7 @@
 .navLink:hover::after,
 .navLink:focus-visible::after,
 .activeLink::after,
-.dropdown:hover .dropdownTrigger::after,
-.dropdown:focus-within .dropdownTrigger::after {
+.dropdownOpen .dropdownTrigger::after {
   transform: scaleX(1);
 }
 
@@ -103,13 +102,11 @@
   transition: transform 0.2s ease;
 }
 
-.dropdown:hover .chevron,
-.dropdown:focus-within .chevron {
+.dropdownOpen .chevron {
   transform: rotate(180deg);
 }
 
-.dropdown:hover .dropdownTrigger,
-.dropdown:focus-within .dropdownTrigger {
+.dropdownOpen .dropdownTrigger {
   color: var(--color-white);
 }
 
@@ -126,8 +123,7 @@
   transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
 }
 
-.dropdown:hover .dropdownMenu,
-.dropdown:focus-within .dropdownMenu {
+.dropdownOpen .dropdownMenu {
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
@@ -384,25 +380,11 @@
     pointer-events: auto;
   }
 
-  .dropdown:hover .dropdownMenu,
-  .dropdown:focus-within .dropdownMenu {
-    display: none;
-  }
-
-  .dropdown:hover .chevron,
-  .dropdown:focus-within .chevron {
-    transform: none;
-  }
-
-  .dropdownOpen .dropdownMenu,
-  .dropdownOpen:hover .dropdownMenu,
-  .dropdownOpen:focus-within .dropdownMenu {
+  .dropdownOpen .dropdownMenu {
     display: block;
   }
 
-  .dropdownOpen .chevron,
-  .dropdownOpen:hover .chevron,
-  .dropdownOpen:focus-within .chevron {
+  .dropdownOpen .chevron {
     transform: rotate(180deg);
   }
 

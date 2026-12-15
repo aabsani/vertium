@@ -61,25 +61,32 @@ function Nav() {
   // so only one submenu can expand at a time
   const [openDropdown, setOpenDropdown] = useState(null);
 
-  // Closes both the mobile hamburger drawer and any expanded submenu
+  // Only trigger hover open/close on desktop pointer devices so mobile touch taps aren't overridden
+  const isDesktopHover = () =>
+    window.matchMedia('(hover: hover) and (min-width: 769px)').matches;
+
+  // Closes both the mobile hamburger drawer and any expanded submenu, and blurs active focus
   const closeMenu = () => {
     setMenuOpen(false);
     setOpenDropdown(null);
+    if (document.activeElement instanceof HTMLElement) {
+      document.activeElement.blur();
+    }
   };
 
-  // Opens the tapped submenu, or collapses it if it is already open
+  // Opens the tapped/clicked submenu, or collapses it if it is already open
   const toggleDropdown = (label) => {
     setOpenDropdown((prev) => (prev === label ? null : label));
   };
 
-  // Close open mobile drawers/submenus whenever the route path changes (e.g. browser back/forward)
+  // Close open drawers/submenus whenever the route path changes (e.g. browser back/forward)
   useEffect(() => {
     closeMenu();
   }, [pathname]);
 
-  // Dismiss the mobile menu when the user presses Escape, and clean up the listener on close/unmount
+  // Dismiss any open menu or dropdown when the user presses Escape
   useEffect(() => {
-    if (!menuOpen) return undefined;
+    if (!menuOpen && !openDropdown) return undefined;
 
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') {
@@ -89,7 +96,7 @@ function Nav() {
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [menuOpen]);
+  }, [menuOpen, openDropdown]);
 
   return (
     <header className={styles.header}>
@@ -117,8 +124,7 @@ function Nav() {
             {NAV_ITEMS.map((item) => {
               const isDropdownOpen = openDropdown === item.label;
 
-              // styles.dropdown enables desktop hover/focus menus;
-              // styles.dropdownOpen expands this submenu on mobile tap
+              // styles.dropdown styles the desktop popup; styles.dropdownOpen shows/expands it
               const itemClassName = [
                 styles.navItem,
                 item.children && styles.dropdown,
@@ -127,8 +133,28 @@ function Nav() {
                 .filter(Boolean)
                 .join(' ');
 
+              const dropdownHandlers = item.children
+                ? {
+                    onMouseEnter: () => {
+                      if (isDesktopHover()) setOpenDropdown(item.label);
+                    },
+                    onMouseLeave: () => {
+                      if (isDesktopHover()) setOpenDropdown(null);
+                    },
+                    onBlur: (event) => {
+                      if (!event.currentTarget.contains(event.relatedTarget)) {
+                        setOpenDropdown(null);
+                      }
+                    },
+                  }
+                : undefined;
+
               return (
-                <li key={item.label} className={itemClassName}>
+                <li
+                  key={item.label}
+                  className={itemClassName}
+                  {...dropdownHandlers}
+                >
                   {/* Render dropdown triggers for items with submenus, otherwise a direct route link */}
                   {item.children ? (
                     <>
