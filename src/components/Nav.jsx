@@ -6,40 +6,8 @@ import {
   faChevronDown,
   faXmark,
 } from '@fortawesome/free-solid-svg-icons';
-import {
-  faFacebookF,
-  faInstagram,
-  faLinkedinIn,
-  faTiktok,
-} from '@fortawesome/free-brands-svg-icons';
-import { SERVICES_DATA } from '../data/servicesData.js';
+import { NAV_ITEMS, SOCIAL_LINKS } from '../data/navData.js';
 import styles from './Nav.module.css';
-
-const NAV_ITEMS = [
-  {
-    label: 'About Us',
-    children: [
-      { label: 'Who We Are', to: '/about' },
-      { label: 'Our Approach', to: '/approach' },
-    ],
-  },
-  { label: 'Gallery', to: '/gallery' },
-  {
-    label: 'Services',
-    children: SERVICES_DATA.map(({ title, slug }) => ({
-      label: title,
-      to: `/services/${slug}`,
-    })),
-  },
-  { label: 'Contact', to: '/contact' },
-];
-
-const SOCIAL_LINKS = [
-  { label: 'Facebook', href: 'https://facebook.com', icon: faFacebookF },
-  { label: 'LinkedIn', href: 'https://linkedin.com', icon: faLinkedinIn },
-  { label: 'TikTok', href: 'https://tiktok.com', icon: faTiktok },
-  { label: 'Instagram', href: 'https://instagram.com', icon: faInstagram },
-];
 
 function ChevronIcon() {
   return (
