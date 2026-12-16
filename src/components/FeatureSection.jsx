@@ -67,7 +67,13 @@ function FeatureSection({
           data-reveal={reversed ? 'left' : 'right'}
           data-reveal-delay="1"
         >
-          <img src={imageSrc} alt={imageAlt} className={styles.image} />
+          <img
+            src={imageSrc}
+            alt={imageAlt}
+            className={styles.image}
+            loading="lazy"
+            decoding="async"
+          />
         </div>
       </div>
     </section>

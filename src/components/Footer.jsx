@@ -26,6 +26,7 @@ function Footer() {
                   className={styles.partnerImage}
                   style={{ '--logo-scale': scale }}
                   loading="lazy"
+                  decoding="async"
                 />
               </div>
             ))}

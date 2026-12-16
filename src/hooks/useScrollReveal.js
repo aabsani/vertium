@@ -6,8 +6,8 @@ import { useEffect, useRef } from 'react';
  */
 export function useScrollReveal(options = {}) {
   const containerRef = useRef(null);
-  const threshold = options.threshold ?? 0.14;
-  const rootMargin = options.rootMargin ?? '0px 0px -40px 0px';
+  const threshold = options.threshold ?? 0.08;
+  const rootMargin = options.rootMargin ?? '0px 0px -16px 0px';
 
   useEffect(() => {
     const container = containerRef.current;

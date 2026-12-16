@@ -35,7 +35,6 @@ img {
   transform: translateY(28px);
   transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
     transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: opacity, transform;
 }
 
 [data-reveal='left'] {
@@ -89,8 +88,14 @@ img {
   [data-reveal],
   [data-reveal='left'],
   [data-reveal='right'] {
-    transform: translateY(18px);
-    transition-duration: 0.5s;
+    transform: translateY(14px);
+    transition-duration: 0.38s;
+  }
+
+  [data-reveal-delay='1'],
+  [data-reveal-delay='2'],
+  [data-reveal-delay='3'] {
+    transition-delay: 0ms;
   }
 
   [data-reveal][data-revealed='true'] {

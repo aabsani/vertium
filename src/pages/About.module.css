@@ -461,6 +461,9 @@
   .orbitReadout {
     flex-direction: column;
     align-items: flex-start;
+    background: rgba(0, 26, 15, 0.86);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
   }
 
   .whoSection,

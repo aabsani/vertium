@@ -43,6 +43,7 @@ function Home() {
               src="/images/health/doctor.jpg"
               alt="Doctor"
               className={styles.heroImage}
+              decoding="async"
             />
           </div>
         </section>

@@ -192,6 +192,8 @@ function About() {
                     src={item.imageSrc}
                     alt={item.imageAlt}
                     className={styles.purposeImage}
+                    loading="lazy"
+                    decoding="async"
                   />
                 </div>
                 <div className={styles.purposeBody}>
