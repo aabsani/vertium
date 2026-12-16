@@ -1,0 +1,386 @@
+.footer {
+  width: 100%;
+  background-color: var(--color-secondary);
+  color: var(--color-white);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Shared centered width container for all four footer sections */
+.rowInner {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding-inline: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+/* Shared thin centered horizontal divider between footer sections */
+.contactRow,
+.brandRow,
+.linksRow {
+  position: relative;
+}
+
+.contactRow::before,
+.brandRow::before,
+.linksRow::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 75vw;
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+/* Row 1: Partner Logos */
+.partnersRow .rowInner {
+  padding-block: 2.75rem;
+}
+
+.partnersHeader {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #34d399;
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.partnersGrid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 176px));
+  justify-content: center;
+  gap: 1.25rem;
+}
+
+.partnerTile {
+  height: 76px;
+  padding: 0.25rem 0.45rem;
+  background-color: var(--color-white);
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.partnerTile:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+}
+
+.partnerImage {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  transform: scale(var(--logo-scale, 1));
+}
+
+/* Row 2: Slim Contact Strip */
+.contactRow .rowInner {
+  padding-block: 1.75rem;
+}
+
+.contactStrip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.contactItem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-width: 0;
+  padding-right: 1.25rem;
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.contactItem:last-child {
+  border-right: none;
+  padding-right: 0;
+}
+
+.contactIcon {
+  flex-shrink: 0;
+  color: #34d399;
+  font-size: 0.9rem;
+}
+
+.contactMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  min-width: 0;
+}
+
+.contactLabel {
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: rgba(167, 243, 208, 0.78);
+}
+
+.contactValue,
+.contactLink {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.92);
+  text-decoration: none;
+  word-break: break-word;
+  transition: color 0.18s ease;
+}
+
+.contactLink:hover,
+.contactLink:focus-visible {
+  color: #34d399;
+  outline: none;
+}
+
+/* Row 3: Logo & Socials */
+.brandInner {
+  max-width: 1140px;
+  padding-block: 1.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.logoLink {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.logo {
+  height: 68px;
+  width: auto;
+  object-fit: contain;
+}
+
+.socialLinks {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.socialLink,
+.scrollTopButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.95rem;
+  font-family: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease,
+    color 0.18s ease, transform 0.18s ease;
+}
+
+.socialLink:hover,
+.socialLink:focus-visible,
+.scrollTopButton:hover,
+.scrollTopButton:focus-visible {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-white);
+  transform: translateY(-2px);
+  outline: none;
+}
+
+/* Row 4: Quick Links & Copyright */
+.linksInner {
+  max-width: 1400px;
+  padding-right: clamp(1rem, 2vw, 1.75rem);
+  padding-block: 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.quickLinksNav {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.quickLinksLabel {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #34d399;
+  padding-right: 1.25rem;
+  border-right: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.quickLinks {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.quickLink {
+  font-size: 0.78rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.82);
+  text-decoration: none;
+  transition: color 0.18s ease;
+}
+
+.quickLink:hover,
+.quickLink:focus-visible {
+  color: #34d399;
+  outline: none;
+}
+
+.linksRight {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.copyright {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+/* Tablet Layout */
+@media (max-width: 1024px) {
+  .rowInner {
+    padding-inline: 1.75rem;
+  }
+
+  .partnersGrid {
+    grid-template-columns: repeat(4, minmax(0, 164px));
+    gap: 1.1rem;
+  }
+
+  .partnerTile {
+    height: 70px;
+  }
+
+  .contactStrip {
+    gap: 1rem;
+  }
+
+  .contactItem {
+    padding-right: 0.75rem;
+  }
+
+  .logo {
+    height: 58px;
+  }
+
+  .linksInner {
+    padding-inline: 1.75rem;
+  }
+
+  .contactRow::before,
+  .brandRow::before,
+  .linksRow::before {
+    width: 82vw;
+  }
+}
+
+/* Mobile Layout */
+@media (max-width: 768px) {
+  .rowInner {
+    padding-inline: 1.25rem;
+  }
+
+  .partnersRow .rowInner {
+    padding-block: 2.25rem;
+  }
+
+  .partnersGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .partnerTile {
+    height: 66px;
+    padding: 0.25rem 0.45rem;
+  }
+
+  .contactRow .rowInner {
+    padding-block: 1.5rem;
+  }
+
+  .contactStrip {
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+    max-width: 100%;
+  }
+
+  .contactItem {
+    justify-content: flex-start;
+    border-right: none;
+    padding-right: 0;
+  }
+
+  .logo {
+    height: 52px;
+  }
+
+  .brandInner,
+  .linksInner {
+    padding-inline: 1.25rem;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1.15rem;
+  }
+
+  .linksRight {
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .quickLinksNav {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .quickLinksLabel {
+    padding-right: 0;
+    border-right: none;
+  }
+
+  .quickLinks {
+    justify-content: center;
+    gap: 1rem 1.5rem;
+  }
+
+  .contactRow::before,
+  .brandRow::before,
+  .linksRow::before {
+    width: 88vw;
+  }
+}
