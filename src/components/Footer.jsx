@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
   FOOTER_CONTACT_ITEMS,
@@ -6,20 +6,33 @@ import {
   FOOTER_SOCIAL_LINKS,
   PARTNER_LOGOS,
 } from '../data/footerData.js';
+import { useScrollReveal } from '../hooks/useScrollReveal.js';
 import { ScrollToTopButton } from './ScrollToTop.jsx';
 import styles from './Footer.module.css';
 
-// Four-band shaded footer: partner logos, slim contact strip, brand & socials, and quick links
+// Four-row unified footer: partner logos, contact strip, brand & socials, and quick links
 function Footer() {
+  const { pathname } = useLocation();
+  // Trigger partner logo stack animation on scroll and re-arm across route changes
+  const footerRef = useScrollReveal({
+    threshold: 0.12,
+    rootMargin: '0px 0px -20px 0px',
+    resetKey: pathname,
+  });
+
   return (
-    <footer className={styles.footer}>
-      {/* Row 1: Light transition band showcasing partner logos */}
+    <footer ref={footerRef} className={styles.footer}>
+      {/* Row 1: Partner logos grid */}
       <div className={styles.partnersRow}>
         <div className={styles.rowInner}>
           <h2 className={styles.partnersHeader}>Our Trusted Partners</h2>
-          <div className={styles.partnersGrid}>
-            {PARTNER_LOGOS.map(({ name, src, scale = 1 }) => (
-              <div key={src} className={styles.partnerTile}>
+          <div className={styles.partnersGrid} data-reveal="stagger">
+            {PARTNER_LOGOS.map(({ name, src, scale = 1 }, index) => (
+              <div
+                key={src}
+                className={styles.partnerTile}
+                style={{ '--tile-index': index }}
+              >
                 <img
                   src={src}
                   alt={name}
