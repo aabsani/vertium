@@ -7,6 +7,7 @@ import Contact from './pages/Contact.jsx';
 import Gallery from './pages/Gallery.jsx';
 import Home from './pages/Home.jsx';
 import Footer from './components/Footer.jsx';
+import ServiceDetail from './pages/ServiceDetail.jsx';
 import Services from './pages/Services.jsx';
 
 function App() {
@@ -20,7 +21,7 @@ function App() {
         <Route path="/approach" element={<Approach />} />
         <Route path="/gallery" element={<Gallery />} />
         <Route path="/services" element={<Services />} />
-        <Route path="/services/:serviceSlug" element={<Services />} />
+        <Route path="/services/:serviceSlug" element={<ServiceDetail />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
