@@ -54,7 +54,7 @@
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 176px));
   justify-content: center;
-  gap: 0.95rem 1.15rem;
+  gap: 1rem 2.15rem;
 }
 
 /* Keep partner tiles poised below until the grid enters the viewport */
@@ -176,7 +176,7 @@
 
 /* Row 3: Logo & Socials */
 .brandInner {
-  max-width: 1140px;
+  max-width: 1420px;
   padding-block: 1.1rem;
   display: flex;
   align-items: center;
