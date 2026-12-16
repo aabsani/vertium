@@ -137,8 +137,8 @@ function Nav() {
                           aria-haspopup="true"
                           aria-expanded={isDropdownOpen}
                           onClick={(event) => {
-                            // On mobile touchscreens, expand the accordion instead of navigating away immediately
-                            if (!isDesktopHover()) {
+                            // On mobile touchscreens, first tap expands the submenu and second tap navigates
+                            if (!isDesktopHover() && !isDropdownOpen) {
                               event.preventDefault();
                               toggleDropdown(item.label);
                               return;
