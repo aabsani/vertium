@@ -16,7 +16,7 @@ function Home() {
             <h1 className={styles.title}>
               Experience <em className={styles.titleEmphasis}>Vertium</em>.{' '}
               <br />
-              Explore endless opportunities.
+              Explore endless possibilities.
             </h1>
             <p className={styles.subtitle}>
               From specialist international healthcare and private air charter to
