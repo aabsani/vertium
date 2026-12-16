@@ -16,7 +16,7 @@ export const SERVICES_DATA = [
     tagline: 'Health journeys can be complex. Coordination shouldn’t be.',
     body: 'We coordinate the journey between patients, healthcare institutions and trusted medical expertise, locally and internationally.',
     highlights: ['Medical Tourism', 'Air Ambulance', 'Medical Concierge'],
-    ctaLabel: 'More About Vertium Health',
+    ctaLabel: 'Explore International Health',
     ctaTo: '/about',
     imageSrc: '/images/health/opsroom.jpg',
     imageAlt: 'Operations Room',
