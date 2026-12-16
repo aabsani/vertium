@@ -50,11 +50,6 @@ function About() {
   // Tracks whichever division node the visitor selected inside VertiumOrbit
   const [selectedService, setSelectedService] = useState(null);
 
-  // Syncs the hero readout bar when an orbit division node is toggled
-  const handleSelectService = (service) => {
-    setSelectedService((prev) => (prev?.id === service.id ? null : service));
-  };
-
   return (
     <main ref={revealRef}>
       {/* Hero Section with VertiumOrbit serving as the interactive hero visual */}
@@ -65,12 +60,12 @@ function About() {
             <h1 id="about-hero-title" className={styles.heroTitle}>
               One Connected Ecosystem.{' '}
               <em className={styles.heroTitleEmphasis}>
-                Effortless Coordination.
+                Seamless Coordination.
               </em>
             </h1>
             <p className={styles.heroSubtitle}>
               Explore how Vertium unites international healthcare, private
-              aviation, global travel logistics, and security engineering around
+              aviation, global travel logistics, and tech around
               a single point of trust.
             </p>
 
@@ -119,7 +114,7 @@ function About() {
           >
             <VertiumOrbit
               transparentBg
-              onSelectService={handleSelectService}
+              onSelectService={setSelectedService}
             />
           </div>
         </div>
