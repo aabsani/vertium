@@ -11,20 +11,20 @@ export const FOOTER_CONTACT_ITEMS = [
   {
     id: 'address',
     label: 'Locate Us',
-    value: 'No. 222, Xyxystys Street, Abuja',
+    value: 'Tulip City Court, Plot 1248 Orji Uzor Kalu, Mabushi, Abuja',
     icon: faLocationDot,
   },
   {
     id: 'email',
     label: 'Email Us',
-    value: 'vertiuminfo@gmail.com',
+    value: '⁠info@vertiumltd.com',
     href: 'mailto:vertiuminfo@gmail.com',
     icon: faEnvelope,
   },
   {
     id: 'phone',
     label: 'Call Us',
-    value: '09009393842',
+    value: '+234 9120 0400 80',
     href: 'tel:09009393842',
     icon: faPhone,
   },
@@ -46,7 +46,7 @@ export const PARTNER_LOGOS = [
   {
     name: 'Andalusia Hospitals',
     src: '/images/partners/ANDALUSIA.jpeg',
-    scale: 1.85,
+    scale: 2.5,
   },
   {
     name: 'As-Salam International Hospitals',
@@ -56,7 +56,7 @@ export const PARTNER_LOGOS = [
   {
     name: 'Dar Al Fouad Hospitals',
     src: '/images/partners/DARAL FOUAD.webp',
-    scale: 1.18,
+    scale: 1.3,
   },
   {
     name: 'Everight Diagnostics',
@@ -81,7 +81,7 @@ export const PARTNER_LOGOS = [
   {
     name: 'MKM Travel Hub',
     src: '/images/partners/mkm.jpeg',
-    scale: 1.52,
+    scale: 1.82,
   },
 ];
 
