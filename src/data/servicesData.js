@@ -44,13 +44,13 @@ export const SERVICES_DATA = [
     tagline: 'Effortless Global Travel—From First Stamp to Final Destination.',
     body: 'Vertium takes the friction out of international travel with visa facilitation services, flight bookings, curated hotel accommodations, and airport transfers. For pilgrims, we also offer thoughtfully designed Hajj and Umrah packages—ensuring a peaceful, well-supported spiritual journey from departure to return.',
     highlights: [
-      'Visa Facilitation',
+      'Visa Assistance',
       'Flights & Accommodations',
       'Hajj & Umrah',
     ],
     ctaLabel: 'Explore Travel Coordination',
     ctaTo: '/services/travel-coordination',
-    imageSrc: '/images/travels/location.jpg',
+    imageSrc: '/images/travels/location.png',
     imageAlt: 'Scenic coastal travel destination',
   },
   {
