@@ -3,7 +3,7 @@ import {
   faLocationDot,
   faPhone,
 } from '@fortawesome/free-solid-svg-icons';
-import { faXTwitter } from '@fortawesome/free-brands-svg-icons';
+import { faXTwitter, faYoutube } from '@fortawesome/free-brands-svg-icons';
 import { SOCIAL_LINKS } from './navData.js';
 
 // Row 1: Contact details rendered across 3 columns
@@ -85,7 +85,7 @@ export const PARTNER_LOGOS = [
   },
 ];
 
-// Row 3: Reuse shared social URLs from navData and include X for the footer
+// Row 3: Reuse shared social URLs from navData and include X and YouTube for the footer
 const SOCIAL_ORDER = ['Facebook', 'Instagram', 'LinkedIn', 'TikTok'];
 const sharedSocials = SOCIAL_ORDER.map((name) =>
   SOCIAL_LINKS.find((item) => item.label === name)
@@ -94,6 +94,7 @@ const sharedSocials = SOCIAL_ORDER.map((name) =>
 export const FOOTER_SOCIAL_LINKS = [
   ...sharedSocials,
   { label: 'X', href: 'https://x.com', icon: faXTwitter },
+  { label: 'YouTube', href: 'https://youtube.com', icon: faYoutube },
 ];
 
 // Row 4: Quick navigation links
