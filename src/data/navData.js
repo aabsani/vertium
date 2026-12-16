@@ -19,6 +19,7 @@ export const NAV_ITEMS = [
   { label: 'Gallery', to: '/gallery' },
   {
     label: 'Services',
+    to: '/services',
     children: SERVICES_DATA.map(({ title, slug }) => ({
       label: title,
       to: `/services/${slug}`,
