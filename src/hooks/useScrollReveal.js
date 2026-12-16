@@ -3,11 +3,13 @@ import { useEffect, useRef } from 'react';
 /**
  * Attaches an IntersectionObserver to `[data-reveal]` descendants inside the
  * returned ref and sets `data-revealed="true"` once they enter the viewport.
+ * Pass `options.resetKey` (e.g. pathname) to re-arm elements on route changes.
  */
 export function useScrollReveal(options = {}) {
   const containerRef = useRef(null);
   const threshold = options.threshold ?? 0.08;
   const rootMargin = options.rootMargin ?? '0px 0px -16px 0px';
+  const resetKey = options.resetKey;
 
   useEffect(() => {
     const container = containerRef.current;
@@ -32,6 +34,13 @@ export function useScrollReveal(options = {}) {
       return undefined;
     }
 
+    // Reset reveal state when resetKey changes (e.g. route navigation on persistent layout chrome)
+    if (resetKey !== undefined) {
+      elements.forEach((element) => {
+        delete element.dataset.revealed;
+      });
+    }
+
     // Reveal each element once as it enters the viewport, then stop observing it
     const observer = new IntersectionObserver(
       (entries) => {
@@ -51,7 +60,7 @@ export function useScrollReveal(options = {}) {
 
     // Disconnect observer when the component unmounts or observer options change
     return () => observer.disconnect();
-  }, [threshold, rootMargin]);
+  }, [threshold, rootMargin, resetKey]);
 
   return containerRef;
 }

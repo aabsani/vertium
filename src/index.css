@@ -30,7 +30,7 @@ img {
 }
 
 /* Global scroll-reveal states used with useScrollReveal */
-[data-reveal] {
+[data-reveal]:not([data-reveal='stagger']) {
   opacity: 0;
   transform: translateY(28px);
   transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
@@ -67,7 +67,7 @@ img {
 }
 
 @media (max-width: 1024px) {
-  [data-reveal] {
+  [data-reveal]:not([data-reveal='stagger']) {
     transform: translateY(20px);
   }
 
@@ -85,7 +85,7 @@ img {
 }
 
 @media (max-width: 768px) {
-  [data-reveal],
+  [data-reveal]:not([data-reveal='stagger']),
   [data-reveal='left'],
   [data-reveal='right'] {
     transform: translateY(14px);
