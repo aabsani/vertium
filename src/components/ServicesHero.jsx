@@ -1,8 +1,4 @@
 import React, { useState } from 'react';
-import healthImg from '../assets/service-health.jpg';
-import aviationImg from '../assets/service-aviation.jpg';
-import travelImg from '../assets/service-travel.jpg';
-import techImg from '../assets/service-tech.jpg';
 import './ServicesHero.css';
 
 export const DEFAULT_SERVICE_PANELS = [
@@ -10,25 +6,25 @@ export const DEFAULT_SERVICE_PANELS = [
     id: 'health',
     title: 'International Health',
     subtitle: 'Specialist Care, Medical Concierge & Air Ambulance',
-    image: healthImg,
+    image: '/images/services-hero/service-health.jpg',
   },
   {
     id: 'aviation',
     title: 'Private Aviation',
     subtitle: 'Private Jet Charter & 24/7 Medevac',
-    image: aviationImg,
+    image: '/images/services-hero/service-aviation.jpg',
   },
   {
     id: 'travel',
     title: 'Travel Coordination',
     subtitle: 'Visas, Flights, Hotels, Transfers & Hajj/Umrah',
-    image: travelImg,
+    image: '/images/services-hero/service-travel.jpg',
   },
   {
     id: 'tech',
     title: 'Vertium Tech',
     subtitle: 'Surveillance, Tracking & Asset Security Systems',
-    image: techImg,
+    image: '/images/services-hero/service-tech.jpg',
   },
 ];
 
@@ -104,9 +100,12 @@ export default function ServicesHero({
       >
         {!visualOnly && (
           <div className="vertium-services-copy">
-            <p className="vertium-services-eyebrow">Our Services</p>
-            <h1 className="vertium-services-title">
+            {/* <p className="vertium-services-eyebrow">Our Services</p> */}
+            {/* <h1 className="vertium-services-title">
               Four Critical Capabilities. One Seamless Trajectory.
+            </h1> */}
+              <h1 className="vertium-services-title">
+              Our Services
             </h1>
             <p className="vertium-services-lead">
               Vertium brings international healthcare, private aviation, global
@@ -195,6 +194,7 @@ export default function ServicesHero({
                       src={panel.image}
                       alt={panel.title}
                       className="vertium-monolith-img"
+                      decoding="async"
                       draggable="false"
                     />
                     <div className="vertium-monolith-tint" aria-hidden="true" />

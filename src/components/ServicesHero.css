@@ -84,27 +84,36 @@
 }
 
 .vertium-services-lead {
-  margin: 0 0 1.75rem;
+  margin: 0 0 1.65rem;
   font-size: 1.02rem;
   line-height: 1.65;
   color: rgba(255, 255, 255, 0.82);
   max-width: 46ch;
 }
 
+/* Paired 2x2 grid so all four division pills align cleanly with no trailing orphan */
 .vertium-services-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.55rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 460px;
 }
 
 .vertium-services-pill {
   appearance: none;
+  width: 100%;
   border: 1px solid rgba(167, 243, 208, 0.26);
   background: rgba(0, 24, 13, 0.62);
   color: rgba(255, 255, 255, 0.86);
+  font-family: inherit;
   font-size: 0.78rem;
-  font-weight: 500;
-  padding: 0.45rem 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.25;
+  text-align: center;
+  padding: 0.68rem 1rem;
   border-radius: 999px;
   cursor: pointer;
   transition:
@@ -469,6 +478,13 @@
 }
 
 /* Responsive Breakpoints */
+@media (max-width: 1024px) {
+  .vertium-services-pills {
+    max-width: 480px;
+    gap: 0.7rem;
+  }
+}
+
 @media (max-width: 980px) {
   .vertium-services-inner {
     grid-template-columns: 1fr;
@@ -477,6 +493,19 @@
 
   .vertium-monolith-stage {
     min-height: 390px;
+  }
+}
+
+@media (max-width: 768px) {
+  .vertium-services-pills {
+    max-width: 100%;
+    gap: 0.6rem;
+  }
+
+  .vertium-services-pill {
+    font-size: 0.7rem;
+    letter-spacing: 0.04em;
+    padding: 0.6rem 0.75rem;
   }
 }
 
