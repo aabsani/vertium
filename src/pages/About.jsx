@@ -137,7 +137,7 @@ function About() {
             data-reveal-delay="1"
           >
             <p className={styles.whoText}>
-              Vertium brings healthcare, aviation, travel, and security together
+              Registered in 2024 (RC - 7318082), Vertium is a group of companies that brings healthcare, aviation, travel, and security together
               under one roof—linking them into a single, seamless ecosystem that
               is effortless to access. From specialist international medical
               care, medical concierge, and 24/7 air ambulance to private jet
