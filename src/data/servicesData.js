@@ -17,7 +17,7 @@ export const SERVICES_DATA = [
     body: 'We coordinate the journey between patients, healthcare institutions and trusted medical expertise, locally and internationally.',
     highlights: ['Medical Tourism', 'Air Ambulance', 'Medical Concierge'],
     ctaLabel: 'Explore International Health',
-    ctaTo: '/about',
+    ctaTo: '/services/international-health',
     imageSrc: '/images/health/opsroom.jpg',
     imageAlt: 'Operations Room',
   },
