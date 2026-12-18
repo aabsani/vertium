@@ -140,7 +140,7 @@ function About() {
               Registered in 2024 (RC - 7318082), Vertium is a group of companies that brings healthcare, aviation, travel, and security together
               under one roof—linking them into a single, seamless ecosystem that
               is effortless to access. From specialist international medical
-              care, medical concierge, and 24/7 air ambulance to private jet
+              care, medical concierge, air ambulance to private jet
               charters, end-to-end travel and Hajj &amp; Umrah logistics, and
               Vertium Tech’s Nigerian-engineered surveillance and
               asset-monitoring systems for waterways, borders, and critical
