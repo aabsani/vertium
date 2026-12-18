@@ -122,8 +122,11 @@ function Footer() {
             <p className={styles.copyright}>
               &copy; {new Date().getFullYear()} Vertium. All rights reserved.
             </p>
-            <ScrollToTopButton className={styles.scrollTopButton} />
           </div>
+        </div>
+
+        <div className={styles.scrollTopWrapper}>
+          <ScrollToTopButton className={styles.scrollTopButton} />
         </div>
       </div>
     </footer>
