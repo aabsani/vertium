@@ -22,7 +22,7 @@ export const DEFAULT_SERVICE_PANELS = [
   },
   {
     id: 'tech',
-    title: 'Vertium Tech',
+    title: 'Tech Solutions',
     subtitle: 'Surveillance, Tracking & Asset Security Systems',
     image: '/images/services-hero/service-tech.jpg',
   },
