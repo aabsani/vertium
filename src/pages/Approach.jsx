@@ -18,54 +18,35 @@ function Approach() {
 
   return (
     <main ref={revealRef}>
-      {/* Hero Header Band */}
+      {/* Seamless Hero Band with Right-Blended Vault Backdrop */}
       <section
         className={styles.heroSection}
         aria-labelledby="approach-hero-title"
       >
-        <div className={styles.heroInner}>
-          <div className={styles.heroHeader} data-reveal="">
-            <span className={styles.heroEyebrow}>{eyebrow}</span>
-            <h1 id="approach-hero-title" className={styles.heroTitle}>
-              {headlineLead}
-              <em className={styles.heroTitleEmphasis}>{headlineEmphasis}</em>
-            </h1>
-          </div>
-
-          <p
-            className={styles.heroIntro}
-            data-reveal=""
-            data-reveal-delay="1"
-          >
-            {intro}
-          </p>
-        </div>
-      </section>
-
-      {/* Panoramic Hero Image Frame */}
-      <section
-        className={styles.heroMediaSection}
-        aria-label="Our Approach visual"
-      >
-        <div className={styles.heroMediaFrame} data-reveal="scale">
-          {heroImage.src ? (
+        <div className={styles.heroBackdrop} aria-hidden="true">
+          {heroImage.src && (
             <img
               src={heroImage.src}
-              alt={heroImage.alt}
-              className={styles.heroImage}
+              alt=""
+              className={styles.heroBackdropImage}
               decoding="async"
             />
-          ) : (
-            <div className={styles.heroPlaceholder}>
-              <img
-                src="/images/vertium-logo-mark.png"
-                alt=""
-                aria-hidden="true"
-                className={styles.heroPlaceholderMark}
-              />
-              <span className={styles.heroPlaceholderLabel}>Hero Image</span>
-            </div>
           )}
+          <div className={styles.heroBackdropScrim} />
+        </div>
+
+        <div className={styles.heroInner}>
+          <div className={styles.heroContent} data-reveal="">
+            <div className={styles.heroHeader}>
+              <span className={styles.heroEyebrow}>{eyebrow}</span>
+              <h1 id="approach-hero-title" className={styles.heroTitle}>
+                {headlineLead}
+                <em className={styles.heroTitleEmphasis}>{headlineEmphasis}</em>
+              </h1>
+            </div>
+
+            <p className={styles.heroIntro}>{intro}</p>
+          </div>
         </div>
       </section>
 

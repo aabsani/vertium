@@ -1,6 +1,5 @@
 /* Shared centered width container across Approach bands */
 .heroInner,
-.heroMediaFrame,
 .pillarsInner,
 .ctaInner {
   width: 100%;
@@ -8,24 +7,81 @@
   margin: 0 auto;
 }
 
-/* Editorial Hero Header Band */
+/* Seamless Hero Band with Right-Blended Vault Backdrop */
 .heroSection {
+  position: relative;
+  overflow: hidden;
   width: 100%;
-  background: radial-gradient(
-    circle at 82% 20%,
-    #033d24 0%,
-    var(--color-secondary) 58%,
-    #00140b 100%
+  min-height: clamp(500px, 68vh, 660px);
+  display: flex;
+  align-items: center;
+  background-color: var(--color-secondary);
+  padding: clamp(4rem, 7vw, 6rem) clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.heroBackdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Right-anchored monochrome vault image feathered seamlessly into the emerald left edge */
+.heroBackdropImage {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 64%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 62%;
+  filter: contrast(1.06) brightness(0.92);
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(0, 0, 0, 0.45) 22%,
+    #000 50%
   );
-  padding: clamp(3.75rem, 6vw, 5.5rem) clamp(1.5rem, 4vw, 3.5rem)
-    clamp(2.5rem, 4vw, 3.5rem);
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(0, 0, 0, 0.45) 22%,
+    #000 50%
+  );
+}
+
+/* Emerald tonal scrim uniting the steel vault with Vertium's palette and protecting text contrast */
+.heroBackdropScrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      var(--color-secondary) 0%,
+      rgba(0, 41, 23, 0.9) 38%,
+      rgba(0, 41, 23, 0.42) 70%,
+      rgba(0, 20, 11, 0.52) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(0, 20, 11, 0.25) 0%,
+      transparent 25%,
+      transparent 72%,
+      rgba(0, 20, 11, 0.6) 100%
+    );
 }
 
 .heroInner {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  align-items: end;
-  gap: clamp(2rem, 5vw, 4.5rem);
+  position: relative;
+  z-index: 1;
+}
+
+.heroContent {
+  max-width: 39rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
 }
 
 .heroHeader {
@@ -71,69 +127,9 @@
 .heroIntro {
   font-size: 1.04rem;
   line-height: 1.8;
-  color: rgba(255, 255, 255, 0.86);
-  border-left: 1px solid rgba(52, 211, 153, 0.35);
-  padding-left: 1.5rem;
-}
-
-/* Split-Seam Hero Image Band bridging the dark header and white pillars band */
-.heroMediaSection {
-  width: 100%;
-  background: linear-gradient(
-    to bottom,
-    var(--color-secondary) 52%,
-    var(--color-white) 52%
-  );
-  padding: 0 clamp(1.5rem, 4vw, 3.5rem);
-}
-
-.heroMediaFrame {
-  aspect-ratio: 21 / 9;
-  border-radius: 14px;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background-color: #022113;
-  box-shadow: 0 26px 56px rgba(0, 20, 11, 0.22);
-  position: relative;
-}
-
-.heroImage {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-/* Architectural placeholder rendered cleanly until heroImage.src is provided */
-.heroPlaceholder {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.9rem;
-  background:
-    linear-gradient(rgba(52, 211, 153, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(52, 211, 153, 0.05) 1px, transparent 1px),
-    radial-gradient(circle at 50% 45%, #053e25 0%, #012012 68%, #00140b 100%);
-  background-size: 48px 48px, 48px 48px, 100% 100%;
-}
-
-.heroPlaceholderMark {
-  height: clamp(56px, 8vw, 84px);
-  width: auto;
-  opacity: 0.22;
-  filter: brightness(0) invert(1);
-  pointer-events: none;
-}
-
-.heroPlaceholderLabel {
-  font-size: 0.72rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.2em;
-  color: rgba(167, 243, 208, 0.5);
+  color: rgba(255, 255, 255, 0.88);
+  border-left: 2px solid rgba(52, 211, 153, 0.45);
+  padding-left: 1.25rem;
 }
 
 /* Five Trust Pillars Ledger Section */
@@ -385,24 +381,26 @@
 /* Tablet Layout */
 @media (max-width: 1024px) {
   .heroSection {
-    padding: 3.25rem 1.75rem 2.25rem;
+    min-height: 500px;
+    padding: 3.75rem 1.75rem;
   }
 
-  .heroInner {
-    grid-template-columns: 1fr;
-    gap: 1.75rem;
+  .heroBackdropImage {
+    width: 78%;
+    opacity: 0.78;
   }
 
-  .heroIntro {
-    max-width: 44rem;
+  .heroBackdropScrim {
+    background: linear-gradient(
+      90deg,
+      rgba(0, 41, 23, 0.94) 0%,
+      rgba(0, 41, 23, 0.86) 44%,
+      rgba(0, 41, 23, 0.48) 100%
+    );
   }
 
-  .heroMediaSection {
-    padding: 0 1.75rem;
-  }
-
-  .heroMediaFrame {
-    aspect-ratio: 16 / 9;
+  .heroContent {
+    max-width: 36rem;
   }
 
   .pillarsSection,
@@ -419,22 +417,31 @@
 /* Mobile Layout */
 @media (max-width: 768px) {
   .heroSection {
-    padding: 2.75rem 1.25rem 2rem;
+    min-height: auto;
+    padding: 3.25rem 1.25rem;
+  }
+
+  .heroBackdropImage {
+    width: 100%;
+    object-position: center 65%;
+    opacity: 0.36;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .heroBackdropScrim {
+    background: linear-gradient(
+      180deg,
+      rgba(0, 41, 23, 0.82) 0%,
+      rgba(0, 41, 23, 0.72) 55%,
+      rgba(0, 20, 11, 0.9) 100%
+    );
   }
 
   .heroIntro {
     border-left: none;
     padding-left: 0;
     font-size: 0.98rem;
-  }
-
-  .heroMediaSection {
-    padding: 0 1.25rem;
-  }
-
-  .heroMediaFrame {
-    aspect-ratio: 16 / 10;
-    border-radius: 10px;
   }
 
   .pillarsSection,
