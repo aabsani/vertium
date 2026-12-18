@@ -27,7 +27,7 @@ function Footer() {
         <div className={styles.rowInner}>
           <h2 className={styles.partnersHeader}>Our Trusted Partners</h2>
           <div className={styles.partnersGrid} data-reveal="stagger">
-            {PARTNER_LOGOS.map(({ name, src, scale = 1 }, index) => (
+            {PARTNER_LOGOS.map(({ name, src, scale }, index) => (
               <div
                 key={src}
                 className={styles.partnerTile}
@@ -37,7 +37,7 @@ function Footer() {
                   src={src}
                   alt={name}
                   className={styles.partnerImage}
-                  style={{ '--logo-scale': scale }}
+                  style={scale ? { '--logo-scale': scale } : undefined}
                   loading="lazy"
                   decoding="async"
                 />

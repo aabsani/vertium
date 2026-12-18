@@ -30,58 +30,49 @@ export const FOOTER_CONTACT_ITEMS = [
   },
 ];
 
-// Row 2: Partner logos served from /public/images/partners
-// Optional `scale` compensates for built-in whitespace margins so logos appear optically balanced
+// Row 2: Partner logos served from /public/images/partners (rendered uncropped via object-fit: contain)
 export const PARTNER_LOGOS = [
   {
     name: 'Acibadem Hospitals Group',
     src: '/images/partners/ACIBADEM_reversed.png',
-    scale: 1,
   },
   {
     name: 'Alameda Healthcare Group',
     src: '/images/partners/ALAMEDA.jpeg',
-    scale: 1.14,
   },
   {
     name: 'Andalusia Hospitals',
     src: '/images/partners/ANDALUSIA.jpeg',
-    scale: 2.5,
+    scale: 1.55,
   },
   {
     name: 'As-Salam International Hospitals',
     src: '/images/partners/ASSALAM.png',
-    scale: 1.1,
   },
   {
     name: 'Dar Al Fouad Hospitals',
     src: '/images/partners/DARAL FOUAD.webp',
-    scale: 1.3,
   },
   {
     name: 'Everight Diagnostics',
     src: '/images/partners/EVERIGHT.jpeg',
-    scale: 1.3,
   },
   {
     name: 'G Hospitality by Maryapi',
     src: '/images/partners/GHOSPITALITY.jpeg',
-    scale: 1.02,
   },
   {
     name: 'Memorial Hospitals Group',
     src: '/images/partners/MEMORIAL.png',
-    scale: 1.25,
   },
   {
     name: 'The Superior Living',
     src: '/images/partners/THE SUPERIOR LIVING.png',
-    scale: 1,
   },
   {
     name: 'MKM Travel Hub',
     src: '/images/partners/mkm.jpeg',
-    scale: 1.82,
+    scale: 1.4,
   },
 ];
 
