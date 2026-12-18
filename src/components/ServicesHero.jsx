@@ -28,16 +28,9 @@ export const DEFAULT_SERVICE_PANELS = [
   },
 ];
 
-const TRAJECTORY_MAIN =
-  'M -30 305 C 135 235, 255 395, 445 312 C 605 242, 715 162, 935 215';
-const TRAJECTORY_UPPER =
-  'M -30 293 C 140 222, 262 380, 448 298 C 608 228, 720 150, 935 204';
-const TRAJECTORY_LOWER =
-  'M -30 318 C 130 248, 248 410, 442 326 C 602 256, 710 176, 935 228';
-
 /**
- * 3D Angled Smoked-Glass Monoliths + Animated Luminous Trajectory for Vertium's Services Overview Hero.
- * Pass `visualOnly` if you only want the 3D monoliths + trajectory stage inside your own hero grid.
+ * 3D Angled Smoked-Glass Monoliths for Vertium's Services Overview Hero.
+ * Pass `visualOnly` if you only want the 3D monoliths stage inside your own hero grid.
  */
 export default function ServicesHero({
   panels = DEFAULT_SERVICE_PANELS,
@@ -137,23 +130,6 @@ export default function ServicesHero({
         >
           <div className="vertium-monolith-ambient" aria-hidden="true" />
 
-          {/* Back Soft Ambient Trajectory Glow */}
-          <svg
-            className="vertium-trajectory-svg vertium-trajectory-svg--back"
-            viewBox="0 0 900 480"
-            fill="none"
-            preserveAspectRatio="none"
-            aria-hidden="true"
-          >
-            <path
-              d={TRAJECTORY_MAIN}
-              stroke="#34d399"
-              strokeOpacity="0.48"
-              strokeWidth="18"
-              strokeLinecap="round"
-            />
-          </svg>
-
           {/* 4 Angled 3D Smoked-Glass Monoliths */}
           <div className="vertium-monolith-row">
             {panels.map((panel) => {
@@ -214,127 +190,6 @@ export default function ServicesHero({
               );
             })}
           </div>
-
-          {/* Foreground Animated Luminous Trajectory Ribbon */}
-          <svg
-            className="vertium-trajectory-svg vertium-trajectory-svg--front"
-            viewBox="0 0 900 480"
-            fill="none"
-            preserveAspectRatio="none"
-            aria-hidden="true"
-          >
-            <defs>
-              <linearGradient
-                id="vertiumRibbonBase"
-                x1="0%"
-                y1="0%"
-                x2="100%"
-                y2="0%"
-              >
-                <stop offset="0%" stopColor="#34d399" stopOpacity="0" />
-                <stop offset="16%" stopColor="#a7f3d0" stopOpacity="0.45" />
-                <stop offset="50%" stopColor="#ecfdf5" stopOpacity="0.72" />
-                <stop offset="84%" stopColor="#34d399" stopOpacity="0.48" />
-                <stop offset="100%" stopColor="#34d399" stopOpacity="0" />
-              </linearGradient>
-
-              <linearGradient
-                id="vertiumRibbonPulse"
-                x1="0%"
-                y1="0%"
-                x2="100%"
-                y2="0%"
-              >
-                <stop offset="0%" stopColor="#34d399" stopOpacity="0.1" />
-                <stop offset="45%" stopColor="#6ee7b7" stopOpacity="0.92" />
-                <stop offset="75%" stopColor="#ffffff" stopOpacity="1" />
-                <stop offset="100%" stopColor="#a7f3d0" stopOpacity="0.2" />
-              </linearGradient>
-
-              <filter
-                id="vertiumTrajectoryGlow"
-                x="-20%"
-                y="-40%"
-                width="140%"
-                height="180%"
-              >
-                <feGaussianBlur stdDeviation="4.5" result="blur1" />
-                <feGaussianBlur stdDeviation="11" result="blur2" />
-                <feMerge>
-                  <feMergeNode in="blur2" />
-                  <feMergeNode in="blur1" />
-                  <feMergeNode in="SourceGraphic" />
-                </feMerge>
-              </filter>
-            </defs>
-
-            {/* Continuous Base Silk Strands */}
-            <path
-              d={TRAJECTORY_UPPER}
-              stroke="url(#vertiumRibbonBase)"
-              strokeWidth="1.2"
-              opacity="0.55"
-              className="vertium-traj-harmonic"
-            />
-            <path
-              d={TRAJECTORY_MAIN}
-              stroke="url(#vertiumRibbonBase)"
-              strokeWidth="2.6"
-              filter="url(#vertiumTrajectoryGlow)"
-            />
-            <path
-              d={TRAJECTORY_LOWER}
-              stroke="url(#vertiumRibbonBase)"
-              strokeWidth="1.2"
-              opacity="0.5"
-              className="vertium-traj-harmonic"
-            />
-
-            {/* Animated High-Luminance Comet Streams */}
-            <path
-              d={TRAJECTORY_MAIN}
-              stroke="url(#vertiumRibbonPulse)"
-              strokeWidth="4.2"
-              strokeLinecap="round"
-              filter="url(#vertiumTrajectoryGlow)"
-              className="vertium-traj-pulse-primary"
-            />
-            <path
-              d={TRAJECTORY_UPPER}
-              stroke="#ecfdf5"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-              filter="url(#vertiumTrajectoryGlow)"
-              className="vertium-traj-pulse-secondary"
-            />
-            <path
-              d={TRAJECTORY_LOWER}
-              stroke="#6ee7b7"
-              strokeWidth="1.6"
-              strokeLinecap="round"
-              filter="url(#vertiumTrajectoryGlow)"
-              className="vertium-traj-pulse-tertiary"
-            />
-
-            {/* Traveling Photon Nodes Gliding Along the Trajectory */}
-            <g filter="url(#vertiumTrajectoryGlow)">
-              <circle r="3.6" fill="#ffffff">
-                <animateMotion
-                  dur="4.2s"
-                  repeatCount="indefinite"
-                  path={TRAJECTORY_MAIN}
-                />
-              </circle>
-              <circle r="2.6" fill="#a7f3d0">
-                <animateMotion
-                  dur="4.2s"
-                  begin="-2.1s"
-                  repeatCount="indefinite"
-                  path={TRAJECTORY_UPPER}
-                />
-              </circle>
-            </g>
-          </svg>
         </div>
       </div>
     </section>

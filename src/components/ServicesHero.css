@@ -158,51 +158,6 @@
   z-index: 0;
 }
 
-/* Back & Front Animated Trajectory SVGs */
-.vertium-trajectory-svg {
-  position: absolute;
-  left: -6%;
-  top: 0;
-  width: 112%;
-  height: 100%;
-  overflow: visible;
-  pointer-events: none;
-}
-
-.vertium-trajectory-svg--back {
-  z-index: 1;
-  filter: blur(9px);
-  opacity: 0.75;
-}
-
-.vertium-trajectory-svg--front {
-  z-index: 5;
-}
-
-.vertium-traj-pulse-primary {
-  stroke-dasharray: 230 890;
-  stroke-dashoffset: 1120;
-  animation: vertiumTrajectoryFlow 4.2s linear infinite;
-}
-
-.vertium-traj-pulse-secondary {
-  stroke-dasharray: 165 955;
-  stroke-dashoffset: 1120;
-  animation: vertiumTrajectoryFlow 5.4s linear infinite;
-  animation-delay: -1.9s;
-}
-
-.vertium-traj-pulse-tertiary {
-  stroke-dasharray: 120 1000;
-  stroke-dashoffset: 1120;
-  animation: vertiumTrajectoryFlow 3.6s linear infinite;
-  animation-delay: -0.9s;
-}
-
-.vertium-traj-harmonic {
-  animation: vertiumRibbonBreathe 5s ease-in-out infinite;
-}
-
 /* 3D Smoked-Glass Monoliths Row */
 .vertium-monolith-row {
   position: relative;
@@ -455,28 +410,6 @@
   pointer-events: none;
 }
 
-/* Animations */
-@keyframes vertiumTrajectoryFlow {
-  from {
-    stroke-dashoffset: 1120;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-@keyframes vertiumRibbonBreathe {
-  0%,
-  100% {
-    transform: translateY(0px);
-    opacity: 0.72;
-  }
-  50% {
-    transform: translateY(-4px);
-    opacity: 1;
-  }
-}
-
 /* Responsive Breakpoints */
 @media (max-width: 1024px) {
   .vertium-services-pills {
@@ -533,12 +466,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .vertium-traj-pulse-primary,
-  .vertium-traj-pulse-secondary,
-  .vertium-traj-pulse-tertiary,
-  .vertium-traj-harmonic {
-    animation: none;
-    stroke-dasharray: none;
-    stroke-dashoffset: 0;
+  .vertium-monolith,
+  .vertium-monolith-front,
+  .vertium-monolith-img,
+  .vertium-monolith-caption,
+  .vertium-services-pill {
+    transition: none;
   }
 }
