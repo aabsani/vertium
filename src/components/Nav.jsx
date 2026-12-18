@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
+  faArrowRight,
   faBars,
   faChevronDown,
   faXmark,
@@ -90,18 +91,19 @@ function Nav() {
             }`}
           >
             {NAV_ITEMS.map((item) => {
+              const hasSubmenu = Boolean(item.children || item.megaMenu);
               const isDropdownOpen = openDropdown === item.label;
 
               // styles.dropdown styles the desktop popup; styles.dropdownOpen shows/expands it
               const itemClassName = [
                 styles.navItem,
-                item.children && styles.dropdown,
+                hasSubmenu && styles.dropdown,
                 isDropdownOpen && styles.dropdownOpen,
               ]
                 .filter(Boolean)
                 .join(' ');
 
-              const dropdownHandlers = item.children
+              const dropdownHandlers = hasSubmenu
                 ? {
                     onMouseEnter: () => {
                       if (isDesktopHover()) setOpenDropdown(item.label);
@@ -123,8 +125,8 @@ function Nav() {
                   className={itemClassName}
                   {...dropdownHandlers}
                 >
-                  {/* Render dropdown triggers for items with submenus, otherwise a direct route link */}
-                  {item.children ? (
+                  {/* Render compact dropdowns or 3-column mega-menus for items with submenus */}
+                  {hasSubmenu ? (
                     <>
                       {item.to ? (
                         <NavLink
@@ -161,24 +163,105 @@ function Nav() {
                           <ChevronIcon />
                         </button>
                       )}
-                      <div className={styles.dropdownMenu}>
-                        <ul className={styles.dropdownCard}>
-                          {item.children.map((subItem) => (
-                            <li key={subItem.label}>
-                              <NavLink
-                                to={subItem.to}
-                                className={({ isActive }) =>
-                                  isActive
-                                    ? `${styles.dropdownLink} ${styles.activeDropdownLink}`
-                                    : styles.dropdownLink
-                                }
-                                onClick={closeMenu}
-                              >
-                                {subItem.label}
-                              </NavLink>
-                            </li>
-                          ))}
-                        </ul>
+                      <div
+                        className={`${styles.dropdownMenu} ${
+                          item.megaMenu ? styles.megaMenu : ''
+                        }`}
+                      >
+                        {item.megaMenu ? (
+                          <div className={styles.megaMenuCard}>
+                            {/* Column 1: Compact Services Overview tile */}
+                            <NavLink
+                              to={item.megaMenu.overview.to}
+                              end
+                              className={({ isActive }) =>
+                                isActive
+                                  ? `${styles.overviewCard} ${styles.activeOverviewCard}`
+                                  : styles.overviewCard
+                              }
+                              onClick={closeMenu}
+                            >
+                              <span className={styles.overviewHeader}>
+                                <span className={styles.overviewTitle}>
+                                  {item.megaMenu.overview.label}
+                                </span>
+                                <FontAwesomeIcon
+                                  icon={faArrowRight}
+                                  className={styles.overviewArrow}
+                                  aria-hidden="true"
+                                />
+                              </span>
+                              <p className={styles.overviewDescription}>
+                                {item.megaMenu.overview.description}
+                              </p>
+                            </NavLink>
+
+                            {/* Columns 2 & 3: Categorized divisions stacked two rows per column */}
+                            {item.megaMenu.columns.map((column) => (
+                              <div key={column.id} className={styles.megaColumn}>
+                                <span className={styles.megaColumnHeading}>
+                                  {column.label}
+                                </span>
+                                <ul className={styles.megaColumnList}>
+                                  {column.items.map(
+                                    ({ id, label, description, icon, to }) => (
+                                      <li key={id}>
+                                        <NavLink
+                                          to={to}
+                                          className={({ isActive }) =>
+                                            isActive
+                                              ? `${styles.megaLink} ${styles.activeMegaLink}`
+                                              : styles.megaLink
+                                          }
+                                          onClick={closeMenu}
+                                        >
+                                          <span
+                                            className={styles.megaLinkIcon}
+                                            aria-hidden="true"
+                                          >
+                                            <FontAwesomeIcon icon={icon} />
+                                          </span>
+                                          <span
+                                            className={styles.megaLinkContent}
+                                          >
+                                            <span
+                                              className={styles.megaLinkTitle}
+                                            >
+                                              {label}
+                                            </span>
+                                            <span
+                                              className={styles.megaLinkDesc}
+                                            >
+                                              {description}
+                                            </span>
+                                          </span>
+                                        </NavLink>
+                                      </li>
+                                    )
+                                  )}
+                                </ul>
+                              </div>
+                            ))}
+                          </div>
+                        ) : (
+                          <ul className={styles.dropdownCard}>
+                            {item.children.map((subItem) => (
+                              <li key={subItem.label}>
+                                <NavLink
+                                  to={subItem.to}
+                                  className={({ isActive }) =>
+                                    isActive
+                                      ? `${styles.dropdownLink} ${styles.activeDropdownLink}`
+                                      : styles.dropdownLink
+                                  }
+                                  onClick={closeMenu}
+                                >
+                                  {subItem.label}
+                                </NavLink>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
                       </div>
                     </>
                   ) : (

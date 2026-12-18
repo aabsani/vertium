@@ -18,6 +18,7 @@ export const SERVICES_DATA = [
     icon: faHeartPulse,
     theme: 'light',
     title: 'International Health',
+    navDescription: 'Specialist care, concierge & air ambulance',
     tagline: 'Health journeys can be complex. Coordination shouldn’t be.',
     body: 'We coordinate the journey between patients, healthcare institutions and trusted medical expertise, locally and internationally.',
     overview:
@@ -64,6 +65,7 @@ export const SERVICES_DATA = [
     icon: faPlane,
     theme: 'dark',
     title: 'Aviation Services',
+    navDescription: 'Private jet charter & 24/7 medevac',
     tagline: 'Giving wings to your journey.',
     body: 'From private jet charters to rapid-response air ambulances, Vertium delivers seamless, discreet global aviation—connecting patients, families, and executives to where they need to be without delay.',
     overview:
@@ -110,6 +112,7 @@ export const SERVICES_DATA = [
     icon: faCompass,
     theme: 'light',
     title: 'Travel Coordination',
+    navDescription: 'Visas, flights, hotels & Hajj/Umrah',
     tagline: 'Effortless Global Travel—From First Stamp to Final Destination.',
     body: 'Vertium takes the friction out of international travel with visa assistance services, flight bookings, curated hotel accommodations, and airport transfers. For pilgrims, we also offer thoughtfully designed Hajj and Umrah packages—ensuring a peaceful, well-supported spiritual journey from departure to return.',
     overview:
@@ -160,6 +163,7 @@ export const SERVICES_DATA = [
     icon: faMicrochip,
     theme: 'dark',
     title: 'Tech Solutions',
+    navDescription: 'Surveillance, tracking & asset intelligence',
     tagline: 'Built for High-Stakes Environments.',
     body: 'Vertium Tech integrates proven hardware, intelligent software, and field engineering into unified command systems for Nigeria’s most critical domains.',
     overview:
