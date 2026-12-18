@@ -68,7 +68,7 @@ export const SERVICES_DATA = [
     body: 'From private jet charters to rapid-response air ambulances, Vertium delivers seamless, discreet global aviation—connecting patients, families, and executives to where they need to be without delay.',
     overview:
       'Whether arranging an urgent medevac flight or discreet executive charter, Vertium coordinates vetted aviation operators, flight permits, ground handling, and cabin readiness around the clock so every departure moves cleanly and on schedule.',
-    highlights: ['Private Charter', 'Air Ambulance', '24/7 Dispatch'],
+    highlights: ['Private Charter', 'Air Ambulance', 'Business Aviation'],
     capabilitiesHeading: 'Core Capabilities',
     capabilities: [
       'On-demand private jet charters tailored for executives, delegations, and families',
@@ -89,7 +89,7 @@ export const SERVICES_DATA = [
           'Dedicated medical transfer flights coordinated directly alongside receiving hospital teams.',
       },
       {
-        name: '24/7 Dispatch',
+        name: 'Business Aviation',
         detail:
           'Round-the-clock operations desk ready to clear routes, crews, and manifests without delay.',
       },
@@ -111,7 +111,7 @@ export const SERVICES_DATA = [
     theme: 'light',
     title: 'Travel Coordination',
     tagline: 'Effortless Global Travel—From First Stamp to Final Destination.',
-    body: 'Vertium takes the friction out of international travel with visa facilitation services, flight bookings, curated hotel accommodations, and airport transfers. For pilgrims, we also offer thoughtfully designed Hajj and Umrah packages—ensuring a peaceful, well-supported spiritual journey from departure to return.',
+    body: 'Vertium takes the friction out of international travel with visa assistance services, flight bookings, curated hotel accommodations, and airport transfers. For pilgrims, we also offer thoughtfully designed Hajj and Umrah packages—ensuring a peaceful, well-supported spiritual journey from departure to return.',
     overview:
       'From documentation and embassy readiness to private transfers and hotel stays, Vertium manages every leg of international and pilgrimage travel—giving individuals, families, and groups a calm, single point of support from departure to safe return.',
     highlights: [
