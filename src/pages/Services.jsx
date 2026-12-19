@@ -59,7 +59,7 @@ function Services() {
             <nav className={styles.pillarNav} aria-label="Jump to service">
               {SERVICES_DATA.map(({ id, number, shortTitle }) => (
                 <a key={id} href={`#${id}`} className={styles.pillarNavLink}>
-                  <span className={styles.pillarNavIndex}>{number}</span>
+                  {/* <span className={styles.pillarNavIndex}>{number}</span> */}
                   <span>{shortTitle}</span>
                 </a>
               ))}
@@ -89,9 +89,9 @@ function Services() {
               >
                 <div className={styles.categoryHeader} data-reveal="">
                   <div className={styles.categoryTitleGroup}>
-                    <span className={styles.categoryIndex}>
+                    {/* <span className={styles.categoryIndex}>
                       {category.index}
-                    </span>
+                    </span> */}
                     <h2
                       id={`${category.id}-heading`}
                       className={styles.categoryTitle}
