@@ -7,6 +7,7 @@ import {
   faChevronDown,
   faXmark,
 } from '@fortawesome/free-solid-svg-icons';
+import { BRAND_LOGO_SRC } from '../data/brandData.js';
 import { NAV_ITEMS, SOCIAL_LINKS } from '../data/navData.js';
 import styles from './Nav.module.css';
 
@@ -78,7 +79,7 @@ function Nav() {
             onClick={closeMenu}
           >
             <img
-              src="/images/vertium-logo1.png"
+              src={BRAND_LOGO_SRC}
               alt="Vertium"
               className={styles.logo}
             />

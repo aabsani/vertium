@@ -6,7 +6,7 @@ import {
   faMicrochip,
   faPlane,
 } from '@fortawesome/free-solid-svg-icons';
-import vertiumLogo from '/images/vertium-logo1.png';
+import { BRAND_LOGO_SRC } from '../data/brandData.js';
 import './VertiumOrbit.css';
 
 export const DEFAULT_SERVICES = [
@@ -154,7 +154,7 @@ export default function VertiumOrbit({
           <div className="vertium-orbit-hub-aura" aria-hidden="true" />
           <div className="vertium-orbit-hub-core">
             <img
-              src={vertiumLogo}
+              src={BRAND_LOGO_SRC}
               alt="Vertium logo"
               className="vertium-orbit-logo"
               draggable="false"

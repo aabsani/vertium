@@ -1,5 +1,6 @@
 import { Link, useLocation } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { BRAND_LOGO_SRC } from '../data/brandData.js';
 import {
   FOOTER_CONTACT_ITEMS,
   FOOTER_QUICK_LINKS,
@@ -79,7 +80,7 @@ function Footer() {
         <div className={`${styles.rowInner} ${styles.brandInner}`}>
           <Link to="/" className={styles.logoLink} aria-label="Vertium Home">
             <img
-              src="/images/vertium-logo1.png"
+              src={BRAND_LOGO_SRC}
               alt="Vertium"
               className={styles.logo}
             />
