@@ -126,9 +126,9 @@ function Services() {
                             >
                               <FontAwesomeIcon icon={service.icon} />
                             </span>
-                            <span className={styles.cardNumber}>
+                            {/* <span className={styles.cardNumber}>
                               Division {service.number}
-                            </span>
+                            </span> */}
                           </div>
 
                           <h3

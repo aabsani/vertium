@@ -28,7 +28,7 @@ const PURPOSE_ITEMS = [
     icon: faBullseye,
     label: 'Purpose',
     title: 'Our Mission',
-    body: 'To be the trusted bridge that makes quality healthcare more accessible, seamless and patient-centred — connecting individuals and institutions with trusted healthcare services and expertise, locally and internationally.',
+    body: 'To be the trusted bridge that makes quality healthcare more accessible, seamless and patient-centred — connecting individuals and institutions with trusted healthcare services and expertise, as well as the destinations they need to reach; locally and internationally.',
     imageSrc: '/images/mission.jpg',
     imageAlt: 'Our mission',
   },
@@ -38,7 +38,7 @@ const PURPOSE_ITEMS = [
     icon: faEye,
     label: 'Horizon',
     title: 'Our Vision',
-    body: 'To become the trusted global bridge to quality healthcare — making every healthcare journey more connected, accessible, seamless and human, wherever care is needed.',
+    body: 'To become the trusted global bridge to quality healthcare and to the destinations people need to reach, making every healthcare journey more connected, accessible, seamless and human. Wherever care is needed, Vertium provides it.',
     imageSrc: '/images/vision.jpg',
     imageAlt: 'Our vision',
   },
@@ -198,9 +198,9 @@ function About() {
                 <div className={styles.purposeBody}>
                   <div className={styles.purposeEyebrow}>
                     <FontAwesomeIcon icon={item.icon} aria-hidden="true" />
-                    <span>
+                    {/* <span>
                       {item.index} · {item.label}
-                    </span>
+                    </span> */}
                   </div>
                   <h3 className={styles.purposeTitle}>{item.title}</h3>
                   <p className={styles.purposeText}>{item.body}</p>
