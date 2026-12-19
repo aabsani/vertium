@@ -64,10 +64,6 @@ export const APPROACH_CTA = {
   eyebrow: 'Begin Quietly',
   title: 'Need discreet, end-to-end coordination?',
   body: 'Speak directly with our coordination desk for confidential guidance on medical care, aviation, travel, or technology.',
-  primaryAction: {
-    label: 'Request a Call',
-    to: '/contact',
-  },
   secondaryAction: {
     label: 'Explore Services',
     to: '/services',

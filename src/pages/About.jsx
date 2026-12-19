@@ -6,6 +6,7 @@ import {
   faBullseye,
   faEye,
 } from '@fortawesome/free-solid-svg-icons';
+import ConsultationLink from '../components/ConsultationLink.jsx';
 import VertiumOrbit from '../components/VertiumOrbit.jsx';
 import { SERVICES_DATA } from '../data/servicesData.js';
 import { useScrollReveal } from '../hooks/useScrollReveal.js';
@@ -101,9 +102,7 @@ function About() {
               <Link to="/services" className={styles.primaryButton}>
                 Explore Services
               </Link>
-              <Link to="/contact" className={styles.outlineButton}>
-                Request a Call
-              </Link>
+              <ConsultationLink className={styles.outlineButton} />
             </div>
           </div>
 

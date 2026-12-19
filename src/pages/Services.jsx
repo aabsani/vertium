@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faArrowRight, faCheck } from '@fortawesome/free-solid-svg-icons';
+import ConsultationLink from '../components/ConsultationLink.jsx';
 import ServicesHero from '../components/ServicesHero.jsx';
 import {
   SERVICE_CATEGORIES,
@@ -226,13 +227,7 @@ function Services() {
           </div>
 
           <div className={styles.ctaActions}>
-            <Link
-              to={SERVICES_CTA.primaryAction.to}
-              className={styles.ctaPrimary}
-            >
-              <span>{SERVICES_CTA.primaryAction.label}</span>
-              <FontAwesomeIcon icon={faArrowRight} aria-hidden="true" />
-            </Link>
+            <ConsultationLink className={styles.ctaPrimary} showArrow />
             <Link
               to={SERVICES_CTA.secondaryAction.to}
               className={styles.ctaSecondary}

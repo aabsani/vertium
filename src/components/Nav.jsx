@@ -9,6 +9,7 @@ import {
 } from '@fortawesome/free-solid-svg-icons';
 import { BRAND_LOGO_SRC } from '../data/brandData.js';
 import { NAV_ITEMS, SOCIAL_LINKS } from '../data/navData.js';
+import ConsultationLink from './ConsultationLink.jsx';
 import styles from './Nav.module.css';
 
 function ChevronIcon() {
@@ -35,7 +36,7 @@ function Nav() {
   const isDesktopHover = () =>
     window.matchMedia('(hover: hover) and (min-width: 769px)').matches;
 
-  // Closes both the mobile hamburger drawer and any expanded submenu, and blurs active focus
+  // Closes both the mobile hamburger drawer and any expanded submenu in nav, and blurs active focus
   const closeMenu = () => {
     setMenuOpen(false);
     setOpenDropdown(null);
@@ -285,9 +286,7 @@ function Nav() {
         </div>
 
         <div className={styles.navRight}>
-          <Link to="/contact" className={styles.ctaButton} onClick={closeMenu}>
-            Request a Call
-          </Link>
+          <ConsultationLink className={styles.ctaButton} onClick={closeMenu} />
 
           <span className={styles.divider} aria-hidden="true" />
 

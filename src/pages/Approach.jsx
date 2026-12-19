@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faArrowRight } from '@fortawesome/free-solid-svg-icons';
+import ConsultationLink from '../components/ConsultationLink.jsx';
 import {
   APPROACH_CTA,
   APPROACH_HERO,
@@ -98,13 +98,7 @@ function Approach() {
           </div>
 
           <div className={styles.ctaActions}>
-            <Link
-              to={APPROACH_CTA.primaryAction.to}
-              className={styles.primaryButton}
-            >
-              <span>{APPROACH_CTA.primaryAction.label}</span>
-              <FontAwesomeIcon icon={faArrowRight} aria-hidden="true" />
-            </Link>
+            <ConsultationLink className={styles.primaryButton} showArrow />
             <Link
               to={APPROACH_CTA.secondaryAction.to}
               className={styles.secondaryButton}

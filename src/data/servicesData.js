@@ -240,10 +240,6 @@ export const SERVICES_CTA = {
   eyebrow: 'Work With Vertium',
   heading: 'Need End-to-End Coordination Across Any Division?',
   text: 'Whether you require urgent international medical placement, private aviation dispatch, international travel logistics, or high-stakes monitoring technology, our desk is ready 24/7.',
-  primaryAction: {
-    label: 'Request a Call',
-    to: '/contact',
-  },
   secondaryAction: {
     label: 'Find Out More',
     to: '/about',

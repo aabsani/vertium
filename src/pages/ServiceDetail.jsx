@@ -1,10 +1,7 @@
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import {
-  faArrowLeft,
-  faArrowRight,
-  faCheck,
-} from '@fortawesome/free-solid-svg-icons';
+import { faArrowLeft, faCheck } from '@fortawesome/free-solid-svg-icons';
+import ConsultationLink from '../components/ConsultationLink.jsx';
 import { SERVICES_DATA } from '../data/servicesData.js';
 import { useScrollReveal } from '../hooks/useScrollReveal.js';
 import styles from './Services.module.css';
@@ -51,10 +48,7 @@ function ServiceDetail() {
               <p className={styles.cardTagline}>{service.tagline}</p>
               <p className={styles.cardDescription}>{service.overview}</p>
 
-              <Link to="/contact" className={styles.cardCta}>
-                <span>Request a Consultation</span>
-                <FontAwesomeIcon icon={faArrowRight} aria-hidden="true" />
-              </Link>
+              <ConsultationLink className={styles.cardCta} showArrow />
             </div>
 
             <div className={styles.cardDetails}>
