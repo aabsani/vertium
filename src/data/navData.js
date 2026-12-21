@@ -1,9 +1,4 @@
-import {
-  faFacebookF,
-  faInstagram,
-  faLinkedinIn,
-  faTiktok,
-} from '@fortawesome/free-brands-svg-icons';
+import { SOCIAL_CHANNELS } from './brandData.js';
 
 // Primary navigation links and compact dropdown submenus rendered in Nav
 export const NAV_ITEMS = [
@@ -32,8 +27,8 @@ export const NAV_ITEMS = [
 
 // External social media links displayed in the navbar
 export const SOCIAL_LINKS = [
-  { label: 'Facebook', href: 'https://facebook.com', icon: faFacebookF },
-  { label: 'LinkedIn', href: 'https://linkedin.com', icon: faLinkedinIn },
-  { label: 'TikTok', href: 'https://tiktok.com', icon: faTiktok },
-  { label: 'Instagram', href: 'https://instagram.com', icon: faInstagram },
+  SOCIAL_CHANNELS.facebook,
+  SOCIAL_CHANNELS.linkedin,
+  SOCIAL_CHANNELS.tiktok,
+  SOCIAL_CHANNELS.instagram,
 ];

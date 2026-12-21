@@ -3,8 +3,7 @@ import {
   faLocationDot,
   faPhone,
 } from '@fortawesome/free-solid-svg-icons';
-import { faXTwitter, faYoutube } from '@fortawesome/free-brands-svg-icons';
-import { SOCIAL_LINKS } from './navData.js';
+import { SOCIAL_CHANNELS } from './brandData.js';
 
 // Row 1: Contact details rendered across 3 columns
 export const FOOTER_CONTACT_ITEMS = [
@@ -17,15 +16,15 @@ export const FOOTER_CONTACT_ITEMS = [
   {
     id: 'email',
     label: 'Email Us',
-    value: '⁠info@vertiumltd.com',
-    href: 'mailto:vertiuminfo@gmail.com',
+    value: 'info@vertiumltd.com',
+    href: 'mailto:info@vertiumltd.com',
     icon: faEnvelope,
   },
   {
     id: 'phone',
     label: 'Call Us',
     value: '+234 9120 0400 80',
-    href: 'tel:09009393842',
+    href: 'tel:+2349120040080',
     icon: faPhone,
   },
 ];
@@ -76,17 +75,8 @@ export const PARTNER_LOGOS = [
   },
 ];
 
-// Row 3: Reuse shared social URLs from navData and include X and YouTube for the footer
-const SOCIAL_ORDER = ['Facebook', 'Instagram', 'LinkedIn', 'TikTok'];
-const sharedSocials = SOCIAL_ORDER.map((name) =>
-  SOCIAL_LINKS.find((item) => item.label === name)
-).filter(Boolean);
-
-export const FOOTER_SOCIAL_LINKS = [
-  ...sharedSocials,
-  { label: 'X', href: 'https://x.com', icon: faXTwitter },
-  { label: 'YouTube', href: 'https://youtube.com', icon: faYoutube },
-];
+// Row 3: All Vertium social channels from the shared brand dictionary
+export const FOOTER_SOCIAL_LINKS = Object.values(SOCIAL_CHANNELS);
 
 // Row 4: Quick navigation links
 export const FOOTER_QUICK_LINKS = [
