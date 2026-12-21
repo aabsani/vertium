@@ -4,9 +4,8 @@ import {
   faLinkedinIn,
   faTiktok,
 } from '@fortawesome/free-brands-svg-icons';
-import { SERVICE_CATEGORIES, SERVICES_DATA } from './servicesData.js';
 
-// Primary navigation links, compact dropdowns, and the Services 3-column mega-menu
+// Primary navigation links and compact dropdown submenus rendered in Nav
 export const NAV_ITEMS = [
   {
     label: 'About Us',
@@ -20,30 +19,13 @@ export const NAV_ITEMS = [
   {
     label: 'Services',
     to: '/services',
-    megaMenu: {
-      overview: {
-        label: 'Services Overview',
-        description: 'All four divisions at a glance.',
-        to: '/services',
-      },
-      // Column 2 (Care & Rapid Mobility) + Column 3 (Global Travel & Security Systems), stacked 2 per column
-      columns: SERVICE_CATEGORIES.map(({ id, label, serviceIds }) => ({
-        id,
-        label,
-        items: serviceIds
-          .map((serviceId) =>
-            SERVICES_DATA.find((service) => service.id === serviceId)
-          )
-          .filter(Boolean)
-          .map(({ id: itemId, title, navDescription, icon, slug }) => ({
-            id: itemId,
-            label: title,
-            description: navDescription,
-            icon,
-            to: `/services/${slug}`,
-          })),
-      })),
-    },
+    children: [
+      { label: 'Overview', to: '/services', end: true },
+      { label: 'International Health', to: '/services/international-health' },
+      { label: 'Aviation Services', to: '/services/aviation' },
+      { label: 'Travel Coordination', to: '/services/travel-coordination' },
+      // { label: 'Tech Solutions', to: '/services/tech-solutions' },
+    ],
   },
   { label: 'Contact', to: '/contact' },
 ];
