@@ -40,7 +40,7 @@ function Home() {
             data-reveal-delay="1"
           >
             <img
-              src="/images/health/doctor.jpg"
+              src="/images/homehandshake.jpeg"
               alt="Doctor"
               className={styles.heroImage}
               decoding="async"
