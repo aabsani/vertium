@@ -1,57 +1,27 @@
 .vertium-services-hero {
-  --vh-bg: #002917;
-  --vh-bg-deep: #00130a;
-  --vh-bg-mid: #043d24;
-  --vh-emerald: #34d399;
-  --vh-mint: #a7f3d0;
-  --vh-ice: #ecfdf5;
-  --vh-white: #ffffff;
-
   position: relative;
   width: 100%;
-  min-height: 620px;
-  overflow: hidden;
-  background: radial-gradient(
-    ellipse at 68% 48%,
-    var(--vh-bg-mid) 0%,
-    var(--vh-bg) 52%,
-    var(--vh-bg-deep) 100%
-  );
-  color: var(--vh-white);
+  background-color: var(--color-secondary);
+  color: var(--color-white);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: clamp(2.5rem, 5vw, 4.5rem) clamp(1.25rem, 4vw, 4rem);
+  padding: clamp(3rem, 5vw, 4.75rem) clamp(1.25rem, 4vw, 3.5rem);
   box-sizing: border-box;
-  font-family:
-    Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
 .vertium-services-hero--visual-only {
-  min-height: 500px;
-  padding: 1.5rem 0.5rem;
+  padding: 1.5rem 0;
   background: transparent;
 }
 
-/* Subtle Left Coordinate Arcs */
-.vertium-services-bg-arcs {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 0;
-}
-
 .vertium-services-inner {
-  position: relative;
-  z-index: 2;
   width: 100%;
   max-width: 1280px;
   display: grid;
-  grid-template-columns: minmax(280px, 0.85fr) minmax(340px, 1.35fr);
+  grid-template-columns: minmax(280px, 0.82fr) minmax(360px, 1.38fr);
   align-items: center;
-  gap: clamp(2rem, 4vw, 3.5rem);
+  gap: clamp(2.25rem, 4.5vw, 4rem);
 }
 
 .vertium-services-inner--visual-only {
@@ -60,27 +30,13 @@
 }
 
 /* Left Hero Copy */
-.vertium-services-copy {
-  position: relative;
-  z-index: 6;
-}
-
-.vertium-services-eyebrow {
-  margin: 0 0 0.85rem;
-  font-size: 0.76rem;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--vh-mint);
-}
-
 .vertium-services-title {
   margin: 0 0 1.15rem;
   font-size: clamp(2rem, 3.6vw, 3.1rem);
   line-height: 1.12;
   font-weight: 700;
   letter-spacing: -0.02em;
-  color: var(--vh-white);
+  color: var(--color-white);
 }
 
 .vertium-services-lead {
@@ -103,8 +59,8 @@
 .vertium-services-pill {
   appearance: none;
   width: 100%;
-  border: 1px solid rgba(167, 243, 208, 0.26);
-  background: rgba(0, 24, 13, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.04);
   color: rgba(255, 255, 255, 0.86);
   font-family: inherit;
   font-size: 0.78rem;
@@ -117,319 +73,167 @@
   border-radius: 999px;
   cursor: pointer;
   transition:
-    border-color 0.25s ease,
-    background 0.25s ease,
-    color 0.25s ease,
-    box-shadow 0.25s ease;
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease;
 }
 
 .vertium-services-pill:hover,
+.vertium-services-pill:focus-visible,
 .vertium-services-pill.is-active {
-  border-color: rgba(167, 243, 208, 0.8);
-  background: rgba(5, 68, 40, 0.85);
-  color: var(--vh-white);
-  box-shadow: 0 0 18px rgba(52, 211, 153, 0.28);
+  border-color: rgba(255, 255, 255, 0.7);
+  background-color: rgba(255, 255, 255, 0.1);
+  color: var(--color-white);
+  outline: none;
 }
 
-/* Right 3D Monolith Stage */
-.vertium-monolith-stage {
-  position: relative;
-  width: 100%;
-  min-height: 470px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  perspective: 1180px;
-  perspective-origin: 38% 48%;
-}
+/* Right Minimalist Staggered Editorial Image Gallery */
+.vertium-services-gallery {
+  --offset-step: 12px;
 
-.vertium-monolith-ambient {
-  position: absolute;
-  inset: 10% 6%;
-  border-radius: 50%;
-  background: radial-gradient(
-    ellipse at center,
-    rgba(52, 211, 153, 0.2) 0%,
-    rgba(4, 61, 36, 0.14) 52%,
-    transparent 75%
-  );
-  filter: blur(28px);
-  pointer-events: none;
-  z-index: 0;
-}
-
-/* 3D Smoked-Glass Monoliths Row */
-.vertium-monolith-row {
-  position: relative;
-  z-index: 3;
-  width: 100%;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(0.85rem, 2vw, 1.55rem);
+  gap: clamp(0.75rem, 1.4vw, 1.1rem);
   align-items: center;
-  padding: 1.5rem 0.75rem;
-  transform-style: preserve-3d;
+  padding-block: 1.25rem;
 }
 
-/* IMPORTANT: No overflow:hidden, filter, backdrop-filter, or opacity<1 on .vertium-monolith so preserve-3d never flattens */
-.vertium-monolith {
-  --stagger-y: 0px;
-  --stagger-z: 0px;
-  --slab-depth: 18px;
-  --half-depth: 9px;
+.vertium-service-panel {
+  --offset-y: 0px;
 
   position: relative;
+  appearance: none;
   width: 100%;
-  aspect-ratio: 0.43 / 1;
+  aspect-ratio: 3 / 5;
   max-height: 410px;
-  cursor: pointer;
-  outline: none;
-  transform-style: preserve-3d;
-  transform: translateY(var(--stagger-y)) translateZ(var(--stagger-z))
-    rotateY(-28deg) rotateX(-4deg);
-  transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.vertium-monolith:nth-child(1) {
-  --stagger-y: 12px;
-  --stagger-z: 18px;
-}
-
-.vertium-monolith:nth-child(2) {
-  --stagger-y: -8px;
-  --stagger-z: 8px;
-}
-
-.vertium-monolith:nth-child(3) {
-  --stagger-y: -20px;
-  --stagger-z: -2px;
-}
-
-.vertium-monolith:nth-child(4) {
-  --stagger-y: -6px;
-  --stagger-z: -12px;
-}
-
-.vertium-monolith:hover,
-.vertium-monolith:focus-visible,
-.vertium-monolith.is-active {
-  transform: translateY(calc(var(--stagger-y) - 12px))
-    translateZ(calc(var(--stagger-z) + 30px)) rotateY(-19deg) rotateX(-2deg);
-}
-
-/* Front Smoked-Glass Face */
-.vertium-monolith-front {
-  position: absolute;
-  inset: 0;
-  border-radius: 3px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
   overflow: hidden;
-  background: #011c10;
-  transform: translateZ(var(--half-depth));
-  box-shadow:
-    inset 0 0 0 1.25px rgba(167, 243, 208, 0.42),
-    inset 0 1px 14px rgba(236, 253, 245, 0.2),
-    -18px 28px 42px rgba(0, 8, 5, 0.78),
-    0 0 22px rgba(52, 211, 153, 0.14);
-  transition: box-shadow 0.38s ease;
+  background-color: #011f12;
+  color: var(--color-white);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 14px 28px rgba(0, 10, 6, 0.28);
+  transform: translateY(var(--offset-y));
+  transition:
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.24s ease,
+    opacity 0.24s ease;
 }
 
-.vertium-monolith:hover .vertium-monolith-front,
-.vertium-monolith:focus-visible .vertium-monolith-front,
-.vertium-monolith.is-active .vertium-monolith-front {
-  box-shadow:
-    inset 0 0 0 1.6px rgba(209, 250, 229, 0.85),
-    inset 0 1px 18px rgba(236, 253, 245, 0.32),
-    -20px 34px 48px rgba(0, 8, 5, 0.85),
-    0 0 32px rgba(52, 211, 153, 0.38);
+/* Progressive upward step from panel 1 through panel 4 */
+.vertium-service-panel:nth-child(1) {
+  --offset-y: calc(var(--offset-step) * 1.5);
 }
 
-.vertium-monolith-img {
+.vertium-service-panel:nth-child(2) {
+  --offset-y: calc(var(--offset-step) * 0.5);
+}
+
+.vertium-service-panel:nth-child(3) {
+  --offset-y: calc(var(--offset-step) * -0.5);
+}
+
+.vertium-service-panel:nth-child(4) {
+  --offset-y: calc(var(--offset-step) * -1.5);
+}
+
+/* Softly dim inactive sibling panels while one division is focused */
+.vertium-services-gallery.has-active .vertium-service-panel:not(.is-active) {
+  opacity: 0.72;
+}
+
+.vertium-service-panel:hover,
+.vertium-service-panel:focus-visible,
+.vertium-service-panel.is-active {
+  border-color: rgba(255, 255, 255, 0.52);
+  transform: translateY(calc(var(--offset-y) - 6px));
+  opacity: 1;
+  outline: none;
+}
+
+.vertium-service-panel-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
-  filter: contrast(1.04) saturate(0.92);
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.vertium-monolith--health .vertium-monolith-img {
+.vertium-service-panel--health .vertium-service-panel-img {
   object-position: 40% center;
-  filter: contrast(1.06) saturate(0.88) brightness(0.94);
 }
 
-.vertium-monolith--travel .vertium-monolith-img {
+.vertium-service-panel--travel .vertium-service-panel-img {
   object-position: center 44%;
-  filter: contrast(1.05) saturate(0.86) hue-rotate(-8deg) brightness(0.86);
 }
 
-.vertium-monolith:hover .vertium-monolith-img,
-.vertium-monolith.is-active .vertium-monolith-img {
-  transform: scale(1.045);
+.vertium-service-panel:hover .vertium-service-panel-img,
+.vertium-service-panel:focus-visible .vertium-service-panel-img,
+.vertium-service-panel.is-active .vertium-service-panel-img {
+  transform: scale(1.03);
 }
 
-/* Smoked Emerald Glass Tint */
-.vertium-monolith-tint {
+/* Subtle neutral bottom scrim so panel titles stay legible over bright photography */
+.vertium-service-panel-scrim {
   position: absolute;
   inset: 0;
   background: linear-gradient(
-    180deg,
-    rgba(0, 41, 23, 0.36) 0%,
-    rgba(0, 24, 14, 0.14) 45%,
-    rgba(0, 32, 18, 0.56) 100%
+    to top,
+    rgba(0, 14, 8, 0.78) 0%,
+    rgba(0, 14, 8, 0.2) 34%,
+    transparent 62%
   );
   pointer-events: none;
 }
 
-.vertium-monolith--travel .vertium-monolith-tint {
-  background: linear-gradient(
-    180deg,
-    rgba(0, 39, 27, 0.52) 0%,
-    rgba(0, 41, 23, 0.18) 48%,
-    rgba(0, 26, 15, 0.58) 100%
-  );
-}
-
-/* Crisp Diagonal Architectural Glass Sheen */
-.vertium-monolith-glare {
+.vertium-service-panel-label {
   position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    118deg,
-    rgba(255, 255, 255, 0.25) 0%,
-    rgba(167, 243, 208, 0.11) 26%,
-    rgba(255, 255, 255, 0.015) 27.5%,
-    transparent 52%
-  );
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
   pointer-events: none;
 }
 
-/* Top & Bottom Luminous Glass Rim Accents */
-.vertium-monolith-rim-glow {
-  position: absolute;
-  left: 12%;
-  right: 12%;
-  top: 0;
-  height: 2px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(167, 243, 208, 0.9),
-    transparent
-  );
-  box-shadow: 0 0 12px rgba(52, 211, 153, 0.85);
-  pointer-events: none;
-}
-
-/* Floating Division Label Inside Glass Bottom */
-.vertium-monolith-caption {
-  position: absolute;
-  left: 8px;
-  right: 8px;
-  bottom: 10px;
-  padding: 0.45rem 0.55rem;
-  border-radius: 6px;
-  background: rgba(0, 20, 11, 0.78);
-  border: 1px solid rgba(167, 243, 208, 0.28);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  color: var(--vh-white);
-  font-size: 0.72rem;
+.vertium-service-panel-title {
+  font-size: 0.8rem;
   font-weight: 600;
-  letter-spacing: 0.02em;
-  text-align: center;
-  opacity: 0;
-  transform: translateY(6px);
-  transition: opacity 0.28s ease, transform 0.28s ease;
-  pointer-events: none;
+  line-height: 1.25;
+  color: var(--color-white);
 }
 
-.vertium-monolith:hover .vertium-monolith-caption,
-.vertium-monolith:focus-visible .vertium-monolith-caption,
-.vertium-monolith.is-active .vertium-monolith-caption {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* Extruded 3D Beveled Right Crystal Thickness Edge */
-.vertium-monolith-edge-right {
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: var(--slab-depth);
-  height: 100%;
-  transform-origin: right center;
-  transform: translateZ(calc(var(--half-depth) * -1)) rotateY(90deg);
-  background: linear-gradient(
-    180deg,
-    rgba(236, 253, 245, 0.58) 0%,
-    rgba(110, 231, 183, 0.28) 18%,
-    rgba(3, 52, 31, 0.86) 52%,
-    rgba(52, 211, 153, 0.32) 82%,
-    rgba(209, 250, 229, 0.54) 100%
-  );
-  border-left: 1px solid rgba(255, 255, 255, 0.52);
-  border-right: 1px solid rgba(167, 243, 208, 0.62);
-  border-top: 1px solid rgba(236, 253, 245, 0.55);
-  border-bottom: 1px solid rgba(167, 243, 208, 0.45);
-  box-shadow:
-    inset -3px 0 6px rgba(167, 243, 208, 0.32),
-    inset 3px 0 5px rgba(0, 14, 8, 0.72);
-  box-sizing: border-box;
-  pointer-events: none;
-}
-
-/* Extruded 3D Beveled Top Crystal Thickness Edge */
-.vertium-monolith-edge-top {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: var(--slab-depth);
-  transform-origin: center top;
-  transform: translateZ(calc(var(--half-depth) * -1)) rotateX(90deg);
-  background: linear-gradient(
-    90deg,
-    rgba(110, 231, 183, 0.24) 0%,
-    rgba(236, 253, 245, 0.62) 64%,
-    rgba(167, 243, 208, 0.48) 100%
-  );
-  border-top: 1px solid rgba(236, 253, 245, 0.55);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.55);
-  box-sizing: border-box;
-  pointer-events: none;
-}
-
-/* Back Dark Glass Seal Face */
-.vertium-monolith-back {
-  position: absolute;
-  inset: 0;
-  border-radius: 3px;
-  background: rgba(0, 18, 10, 0.92);
-  border: 1px solid rgba(52, 211, 153, 0.24);
-  transform: translateZ(calc(var(--half-depth) * -1));
-  pointer-events: none;
-}
-
-/* Responsive Breakpoints */
+/* Tablet Layout */
 @media (max-width: 1024px) {
+  .vertium-services-inner {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
   .vertium-services-pills {
     max-width: 480px;
     gap: 0.7rem;
   }
-}
 
-@media (max-width: 980px) {
-  .vertium-services-inner {
-    grid-template-columns: 1fr;
-    gap: 2.25rem;
+  .vertium-services-gallery {
+    --offset-step: 8px;
   }
 
-  .vertium-monolith-stage {
-    min-height: 390px;
+  .vertium-service-panel {
+    aspect-ratio: 3 / 4;
   }
 }
 
+/* Mobile Layout */
 @media (max-width: 768px) {
+  .vertium-services-hero {
+    padding: 2.5rem 1.25rem;
+  }
+
   .vertium-services-pills {
     max-width: 100%;
     gap: 0.6rem;
@@ -440,37 +244,23 @@
     letter-spacing: 0.04em;
     padding: 0.6rem 0.75rem;
   }
-}
 
-@media (max-width: 600px) {
-  .vertium-monolith-stage {
-    min-height: 300px;
-    perspective: 900px;
+  .vertium-services-gallery {
+    --offset-step: 0px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    padding-block: 0;
   }
 
-  .vertium-monolith-row {
-    gap: 0.55rem;
-    padding: 1rem 0.25rem;
-  }
-
-  .vertium-monolith {
-    --slab-depth: 11px;
-    --half-depth: 5.5px;
-    transform: translateY(calc(var(--stagger-y) * 0.5))
-      rotateY(-24deg) rotateX(-3deg);
-  }
-
-  .vertium-monolith-caption {
-    display: none;
+  .vertium-service-panel {
+    aspect-ratio: 4 / 5;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .vertium-monolith,
-  .vertium-monolith-front,
-  .vertium-monolith-img,
-  .vertium-monolith-caption,
-  .vertium-services-pill {
+  .vertium-services-pill,
+  .vertium-service-panel,
+  .vertium-service-panel-img {
     transition: none;
   }
 }

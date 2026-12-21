@@ -29,14 +29,15 @@ export const DEFAULT_SERVICE_PANELS = [
 ];
 
 /**
- * 3D Angled Smoked-Glass Monoliths for Vertium's Services Overview Hero.
- * Pass `visualOnly` if you only want the 3D monoliths stage inside your own hero grid.
+ * Minimalist editorial image showcase for Vertium's Services Overview Hero.
+ * Pass `visualOnly` to render only the four staggered service panels inside a custom hero layout.
  */
 export default function ServicesHero({
   panels = DEFAULT_SERVICE_PANELS,
   visualOnly = false,
   onSelectPanel,
 }) {
+  // Tracks the hovered, focused, or selected division to synchronize pills and image panels
   const [activeId, setActiveId] = useState(null);
 
   const handleSelect = (panel) => {
@@ -52,40 +53,6 @@ export default function ServicesHero({
         visualOnly ? ' vertium-services-hero--visual-only' : ''
       }`}
     >
-      {!visualOnly && (
-        <svg
-          className="vertium-services-bg-arcs"
-          viewBox="0 0 1440 720"
-          fill="none"
-          aria-hidden="true"
-        >
-          <circle
-            cx="80"
-            cy="120"
-            r="260"
-            stroke="#a7f3d0"
-            strokeOpacity="0.1"
-            strokeWidth="1"
-          />
-          <circle
-            cx="-20"
-            cy="560"
-            r="340"
-            stroke="#34d399"
-            strokeOpacity="0.09"
-            strokeWidth="1"
-          />
-          <circle
-            cx="190"
-            cy="640"
-            r="210"
-            stroke="#a7f3d0"
-            strokeOpacity="0.08"
-            strokeWidth="1"
-          />
-        </svg>
-      )}
-
       <div
         className={`vertium-services-inner${
           visualOnly ? ' vertium-services-inner--visual-only' : ''
@@ -93,13 +60,7 @@ export default function ServicesHero({
       >
         {!visualOnly && (
           <div className="vertium-services-copy">
-            {/* <p className="vertium-services-eyebrow">Our Services</p> */}
-            {/* <h1 className="vertium-services-title">
-              Four Critical Capabilities. One Seamless Trajectory.
-            </h1> */}
-              <h1 className="vertium-services-title">
-              Our Services
-            </h1>
+            <h1 className="vertium-services-title">Our Services</h1>
             <p className="vertium-services-lead">
               Vertium brings international healthcare, private aviation, global
               travel coordination, and modern security technology under one
@@ -115,6 +76,8 @@ export default function ServicesHero({
                   }`}
                   onMouseEnter={() => setActiveId(panel.id)}
                   onMouseLeave={() => setActiveId(null)}
+                  onFocus={() => setActiveId(panel.id)}
+                  onBlur={() => setActiveId(null)}
                   onClick={() => handleSelect(panel)}
                 >
                   {panel.title}
@@ -125,71 +88,47 @@ export default function ServicesHero({
         )}
 
         <div
-          className="vertium-monolith-stage"
-          aria-label="Vertium four interconnected service monoliths"
+          className={`vertium-services-gallery${
+            activeId ? ' has-active' : ''
+          }`}
+          aria-label="Vertium four core service divisions"
         >
-          <div className="vertium-monolith-ambient" aria-hidden="true" />
+          {panels.map((panel) => {
+            const isActive = activeId === panel.id;
 
-          {/* 4 Angled 3D Smoked-Glass Monoliths */}
-          <div className="vertium-monolith-row">
-            {panels.map((panel) => {
-              const isActive = activeId === panel.id;
-              return (
-                <div
-                  key={panel.id}
-                  role="button"
-                  tabIndex={0}
-                  aria-label={`${panel.title}: ${panel.subtitle}`}
-                  className={`vertium-monolith vertium-monolith--${panel.id}${
-                    isActive ? ' is-active' : ''
-                  }`}
-                  onMouseEnter={() => setActiveId(panel.id)}
-                  onMouseLeave={() => setActiveId(null)}
-                  onFocus={() => setActiveId(panel.id)}
-                  onBlur={() => setActiveId(null)}
-                  onClick={() => handleSelect(panel)}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
-                      handleSelect(panel);
-                    }
-                  }}
-                >
-                  <div className="vertium-monolith-back" aria-hidden="true" />
-                  <div
-                    className="vertium-monolith-edge-top"
-                    aria-hidden="true"
-                  />
-                  <div
-                    className="vertium-monolith-edge-right"
-                    aria-hidden="true"
-                  />
-
-                  <div className="vertium-monolith-front">
-                    <img
-                      src={panel.image}
-                      alt={panel.title}
-                      className="vertium-monolith-img"
-                      decoding="async"
-                      draggable="false"
-                    />
-                    <div className="vertium-monolith-tint" aria-hidden="true" />
-                    <div
-                      className="vertium-monolith-glare"
-                      aria-hidden="true"
-                    />
-                    <div
-                      className="vertium-monolith-rim-glow"
-                      aria-hidden="true"
-                    />
-                    <div className="vertium-monolith-caption">
-                      {panel.title}
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
+            return (
+              <button
+                key={panel.id}
+                type="button"
+                aria-label={`${panel.title}: ${panel.subtitle}`}
+                className={`vertium-service-panel vertium-service-panel--${panel.id}${
+                  isActive ? ' is-active' : ''
+                }`}
+                onMouseEnter={() => setActiveId(panel.id)}
+                onMouseLeave={() => setActiveId(null)}
+                onFocus={() => setActiveId(panel.id)}
+                onBlur={() => setActiveId(null)}
+                onClick={() => handleSelect(panel)}
+              >
+                <img
+                  src={panel.image}
+                  alt={panel.title}
+                  className="vertium-service-panel-img"
+                  decoding="async"
+                  draggable="false"
+                />
+                <span
+                  className="vertium-service-panel-scrim"
+                  aria-hidden="true"
+                />
+                <span className="vertium-service-panel-label">
+                  <span className="vertium-service-panel-title">
+                    {panel.title}
+                  </span>
+                </span>
+              </button>
+            );
+          })}
         </div>
       </div>
     </section>
