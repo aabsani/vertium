@@ -27,7 +27,7 @@ function Nav() {
   // Controls whether the mobile hamburger menu drawer is open
   const [menuOpen, setMenuOpen] = useState(false);
 
-  // Stores the label of the active mobile submenu ('About Us', 'Services', or null)
+  // Stores the label of the active submenu ('Services' or null)
   // so only one submenu can expand at a time
   const [openDropdown, setOpenDropdown] = useState(null);
 
@@ -201,6 +201,15 @@ function Nav() {
                 </li>
               );
             })}
+
+            {/* Mobile-only consultation CTA since the desktop header button is hidden below 768px */}
+            <li className={styles.mobileCtaItem}>
+              <ConsultationLink
+                className={styles.mobileCtaButton}
+                onClick={closeMenu}
+                showArrow
+              />
+            </li>
           </ul>
         </div>
 

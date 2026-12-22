@@ -2,15 +2,8 @@ import { SOCIAL_CHANNELS } from './brandData.js';
 
 // Primary navigation links and compact dropdown submenus rendered in Nav
 export const NAV_ITEMS = [
-  {
-    label: 'About Us',
-    to: '/about',
-    children: [
-      { label: 'Who We Are', to: '/about' },
-      { label: 'Our Approach', to: '/approach' },
-    ],
-  },
-  { label: 'Gallery', to: '/gallery' },
+  { label: 'About Us', to: '/about' },
+  { label: 'Our Approach', to: '/approach' },
   {
     label: 'Services',
     to: '/services',
@@ -22,7 +15,7 @@ export const NAV_ITEMS = [
       // { label: 'Tech Solutions', to: '/services/tech-solutions' },
     ],
   },
-  { label: 'Contact', to: '/contact' },
+  { label: 'Gallery', to: '/gallery' },
 ];
 
 // External social media links displayed in the navbar
