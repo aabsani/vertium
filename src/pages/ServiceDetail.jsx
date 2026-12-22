@@ -48,7 +48,11 @@ function ServiceDetail() {
               <p className={styles.cardTagline}>{service.tagline}</p>
               <p className={styles.cardDescription}>{service.overview}</p>
 
-              <ConsultationLink className={styles.cardCta} showArrow />
+              <ConsultationLink
+                className={styles.cardCta}
+                service={service.slug}
+                showArrow
+              />
             </div>
 
             <div className={styles.cardDetails}>

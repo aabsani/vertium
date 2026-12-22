@@ -40,7 +40,11 @@
   list-style: none;
   display: flex;
   align-items: center;
-  gap: 4rem;
+  gap: clamp(1.75rem, 3.2vw, 3.5rem);
+}
+
+.mobileCtaItem {
+  display: none;
 }
 
 .navItem {
@@ -360,6 +364,41 @@
 
   .navItem:last-child {
     border-bottom: none;
+  }
+
+  .mobileCtaItem {
+    display: block;
+    width: 100%;
+    padding-top: 0.9rem;
+    border-bottom: none;
+  }
+
+  .mobileCtaButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    width: 100%;
+    padding: 0.85rem 1.25rem;
+    border-radius: 0.45rem;
+    background-color: var(--color-accent);
+    border: 1.5px solid var(--color-accent);
+    color: var(--color-white);
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    transition: background-color 0.2s ease, border-color 0.2s ease,
+      color 0.2s ease;
+  }
+
+  .mobileCtaButton:hover,
+  .mobileCtaButton:focus-visible {
+    background-color: var(--color-white);
+    border-color: var(--color-white);
+    color: var(--color-secondary);
+    outline: none;
   }
 
   .navLink,

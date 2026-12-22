@@ -1,4 +1,9 @@
 import {
+  faEnvelope,
+  faLocationDot,
+  faPhone,
+} from '@fortawesome/free-solid-svg-icons';
+import {
   faFacebookF,
   faInstagram,
   faLinkedinIn,
@@ -9,6 +14,30 @@ import {
 
 // Single source of truth for the Vertium brand logo shared across Nav, Footer, and VertiumOrbit
 export const BRAND_LOGO_SRC = '/images/vertium-logo 2.png';
+
+// Shared direct contact channels consumed by Footer and Contact
+export const CONTACT_CHANNELS = [
+  {
+    id: 'address',
+    label: 'Locate Us',
+    value: 'Tulip City Court, Plot 1248 Orji Uzor Kalu, Mabushi, Abuja',
+    icon: faLocationDot,
+  },
+  {
+    id: 'email',
+    label: 'Email Us',
+    value: 'info@vertiumltd.com',
+    href: 'mailto:info@vertiumltd.com',
+    icon: faEnvelope,
+  },
+  {
+    id: 'phone',
+    label: 'Call Us',
+    value: '+234 9120 0400 80',
+    href: 'tel:+2349120040080',
+    icon: faPhone,
+  },
+];
 
 // Complete dictionary of Vertium's social accounts consumed by Nav, Footer, and future pages
 export const SOCIAL_CHANNELS = {

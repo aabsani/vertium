@@ -1,33 +1,7 @@
-import {
-  faEnvelope,
-  faLocationDot,
-  faPhone,
-} from '@fortawesome/free-solid-svg-icons';
-import { SOCIAL_CHANNELS } from './brandData.js';
+import { CONTACT_CHANNELS, SOCIAL_CHANNELS } from './brandData.js';
 
-// Row 1: Contact details rendered across 3 columns
-export const FOOTER_CONTACT_ITEMS = [
-  {
-    id: 'address',
-    label: 'Locate Us',
-    value: 'Tulip City Court, Plot 1248 Orji Uzor Kalu, Mabushi, Abuja',
-    icon: faLocationDot,
-  },
-  {
-    id: 'email',
-    label: 'Email Us',
-    value: 'info@vertiumltd.com',
-    href: 'mailto:info@vertiumltd.com',
-    icon: faEnvelope,
-  },
-  {
-    id: 'phone',
-    label: 'Call Us',
-    value: '+234 9120 0400 80',
-    href: 'tel:+2349120040080',
-    icon: faPhone,
-  },
-];
+// Row 1: Contact details rendered across 3 columns (shared with Contact page)
+export const FOOTER_CONTACT_ITEMS = CONTACT_CHANNELS;
 
 // Row 2: Partner logos served from /public/images/partners (rendered uncropped via object-fit: contain)
 export const PARTNER_LOGOS = [
@@ -81,7 +55,8 @@ export const FOOTER_SOCIAL_LINKS = Object.values(SOCIAL_CHANNELS);
 // Row 4: Quick navigation links
 export const FOOTER_QUICK_LINKS = [
   { label: 'About Us', to: '/about' },
+  { label: 'Our Approach', to: '/approach' },
+  { label: 'Services', to: '/services' },
   { label: 'Gallery', to: '/gallery' },
   { label: 'Contact', to: '/contact' },
-  { label: 'Services', to: '/services' },
 ];

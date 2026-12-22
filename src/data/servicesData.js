@@ -152,57 +152,57 @@ export const SERVICES_DATA = [
     imageSrc: '/images/travels/location.png',
     imageAlt: 'Scenic coastal travel destination',
   },
-  {
-    id: 'tech',
-    heroId: 'tech',
-    categoryId: 'travel-systems',
-    number: '04',
-    slug: 'tech-solutions',
-    shortTitle: 'Tech Solutions',
-    eyebrow: 'Introducing Vertium · Tech',
-    icon: faMicrochip,
-    theme: 'dark',
-    title: 'Tech Solutions',
-    navDescription: 'Surveillance, tracking & asset intelligence',
-    tagline: 'Built for High-Stakes Environments.',
-    body: 'Vertium Tech integrates proven hardware, intelligent software, and field engineering into unified command systems for Nigeria’s most critical domains.',
-    overview:
-      'Vertium Tech designs and integrates Nigerian-engineered surveillance, telemetry, and asset-monitoring systems—combining rugged sensor hardware with unified command software to protect waterways, critical infrastructure, and high-security perimeters.',
-    highlights: [
-      'Maritime & Borders',
-      'Restricted & Defense Zones',
-      'Asset Intelligence',
-    ],
-    capabilitiesHeading: 'Core Capabilities',
-    capabilities: [
-      'Continuous wide-area monitoring tailored for coastal, waterway, and border corridors',
-      'Early perimeter threat detection across sensitive and high-security installations',
-      'Real-time tracking, telemetry, and maintenance visibility for vessels and fixed assets',
-      'Unified command software integrating rugged field hardware and operational alerts',
-    ],
-    focusHeading: 'Operational Domains',
-    focusItems: [
-      {
-        name: 'Maritime & Borders',
-        detail:
-          'Continuous situational awareness across waterways, coastal zones, and interstate corridors.',
-      },
-      {
-        name: 'Restricted & Defense Zones',
-        detail:
-          'Perimeter intelligence engineered for sensitive installations requiring early threat detection.',
-      },
-      {
-        name: 'Asset Intelligence',
-        detail:
-          'Real-time location, diagnostics, and lifecycle visibility from mobile vessels to fixed sites.',
-      },
-    ],
-    ctaLabel: 'Explore Tech Solutions',
-    ctaTo: '/services/tech-solutions',
-    imageSrc: '/images/tech/pcb.jpg',
-    imageAlt: 'Close-up of circuit board engineering hardware',
-  },
+  // {
+  //   id: 'tech',
+  //   heroId: 'tech',
+  //   categoryId: 'travel-systems',
+  //   number: '04',
+  //   slug: 'tech-solutions',
+  //   shortTitle: 'Tech Solutions',
+  //   eyebrow: 'Introducing Vertium · Tech',
+  //   icon: faMicrochip,
+  //   theme: 'dark',
+  //   title: 'Tech Solutions',
+  //   navDescription: 'Surveillance, tracking & asset intelligence',
+  //   tagline: 'Built for High-Stakes Environments.',
+  //   body: 'Vertium Tech integrates proven hardware, intelligent software, and field engineering into unified command systems for Nigeria’s most critical domains.',
+  //   overview:
+  //     'Vertium Tech designs and integrates Nigerian-engineered surveillance, telemetry, and asset-monitoring systems—combining rugged sensor hardware with unified command software to protect waterways, critical infrastructure, and high-security perimeters.',
+  //   highlights: [
+  //     'Maritime & Borders',
+  //     'Restricted & Defense Zones',
+  //     'Asset Intelligence',
+  //   ],
+  //   capabilitiesHeading: 'Core Capabilities',
+  //   capabilities: [
+  //     'Continuous wide-area monitoring tailored for coastal, waterway, and border corridors',
+  //     'Early perimeter threat detection across sensitive and high-security installations',
+  //     'Real-time tracking, telemetry, and maintenance visibility for vessels and fixed assets',
+  //     'Unified command software integrating rugged field hardware and operational alerts',
+  //   ],
+  //   focusHeading: 'Operational Domains',
+  //   focusItems: [
+  //     {
+  //       name: 'Maritime & Borders',
+  //       detail:
+  //         'Continuous situational awareness across waterways, coastal zones, and interstate corridors.',
+  //     },
+  //     {
+  //       name: 'Restricted & Defense Zones',
+  //       detail:
+  //         'Perimeter intelligence engineered for sensitive installations requiring early threat detection.',
+  //     },
+  //     {
+  //       name: 'Asset Intelligence',
+  //       detail:
+  //         'Real-time location, diagnostics, and lifecycle visibility from mobile vessels to fixed sites.',
+  //     },
+  //   ],
+  //   ctaLabel: 'Explore Tech Solutions',
+  //   ctaTo: '/services/tech-solutions',
+  //   imageSrc: '/images/tech/pcb.jpg',
+  //   imageAlt: 'Close-up of circuit board engineering hardware',
+  // },
 ];
 
 // Editorial intro band metadata rendered directly beneath ServicesHero

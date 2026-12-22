@@ -3,26 +3,41 @@ import { useLocation } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faArrowUp } from '@fortawesome/free-solid-svg-icons';
 
+// Checks whether the user prefers reduced motion before choosing smooth scrolling
+function prefersReducedMotion() {
+  return (
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
+}
+
 // Shared helper that scrolls the active viewport back to the top, honoring reduced-motion preferences
 function scrollPageToTop(behavior = 'auto') {
-  const prefersReducedMotion =
-    typeof window.matchMedia === 'function' &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
   window.scrollTo({
     top: 0,
     left: 0,
-    behavior: prefersReducedMotion ? 'auto' : behavior,
+    behavior: prefersReducedMotion() ? 'auto' : behavior,
   });
 }
 
-// Automatically resets scroll position to the top whenever the route path changes
+// Scrolls to a matching hash target on navigation (e.g. #consultation-form), otherwise resets to top
 function ScrollToTop() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
 
   useEffect(() => {
+    if (hash) {
+      const target = document.getElementById(hash.slice(1));
+      if (target) {
+        target.scrollIntoView({
+          behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+          block: 'start',
+        });
+        return;
+      }
+    }
+
     scrollPageToTop('auto');
-  }, [pathname]);
+  }, [pathname, hash]);
 
   return null;
 }
