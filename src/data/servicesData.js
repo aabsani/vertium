@@ -18,7 +18,7 @@ export const SERVICES_DATA = [
     icon: faHeartPulse,
     theme: 'light',
     title: 'International Health',
-    navDescription: 'Specialist care, concierge & air ambulance',
+    navDescription: 'Medical tourism, concierge & air ambulance',
     tagline: 'Health journeys can be complex. Coordination shouldn’t be.',
     body: 'We coordinate the journey between patients, healthcare institutions and trusted medical expertise, locally and internationally.',
     overview:
@@ -65,7 +65,7 @@ export const SERVICES_DATA = [
     icon: faPlane,
     theme: 'dark',
     title: 'Aviation Services',
-    navDescription: 'Private jet charter & 24/7 medevac',
+    navDescription: 'Private jet charter, medevac & business Aviation',
     tagline: 'Giving wings to your journey.',
     body: 'From private jet charters to rapid-response air ambulances, Vertium delivers seamless, discreet global aviation—connecting patients, families, and executives to where they need to be without delay.',
     overview:
